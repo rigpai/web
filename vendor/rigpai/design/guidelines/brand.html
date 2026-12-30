@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -16,9 +16,10 @@
   p, ul { max-width: 68ch; margin: 0 0 var(--space-4); }
   ul { padding-left: var(--space-5); }
   code { font-family: var(--font-mono); font-size: 0.9em; }
-  .row { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: var(--space-4); margin: var(--space-4) 0; }
-  .ground { background: var(--surface-raised); color: var(--text-primary); border: 1px solid var(--border-ui); border-radius: var(--radius-lg); padding: var(--space-8); display: flex; align-items: center; gap: var(--space-6); }
-  .ground.own img { border: 1px solid var(--border-ui); }
+  .row { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: var(--space-4); margin: var(--space-4) 0; }
+  .ground { background: var(--surface-raised); color: var(--text-primary); border: 1px solid var(--border-ui); border-radius: var(--radius-lg); padding: var(--space-8); display: grid; gap: var(--space-6); }
+  .ground.own { display: flex; flex-wrap: wrap; align-items: center; }
+  .ground.own img { border: 1px solid var(--border-ui); max-width: 100%; }
   .swatches { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: var(--space-4); padding: 0; list-style: none; max-width: none; }
   .swatches i { display: block; height: 56px; border: 1px solid var(--border-ui); border-radius: var(--radius-md); margin-bottom: var(--space-2); }
   .swatches b { display: block; font-weight: var(--weight-semibold); }
@@ -27,6 +28,27 @@
   .tones { display: flex; gap: var(--space-2); }
   .tones span { padding: 2px 7px; border: var(--border-thin) solid; border-radius: var(--radius-sm); font-size: var(--text-xs); font-weight: var(--weight-medium); line-height: 1.4; }
   a { color: var(--text-link); }
+  .proof { justify-items: center; }
+  .proof img { display: block; max-width: 100%; }
+  .proof a { max-width: 100%; }
+  .primary { width: 256px; }
+  .square { width: 144px; aspect-ratio: 1; display: grid; place-items: center; background: var(--surface-base); }
+  .square img { width: 108px; }
+  .marks { display: flex; align-items: center; gap: var(--space-4); }
+  .fields { font-size: var(--text-sm); }
+  label { display: grid; gap: var(--space-1-5); font-weight: var(--weight-medium); }
+  input { width: 100%; font: inherit; font-weight: var(--weight-regular); background: var(--surface-raised); color: var(--text-primary);
+    padding: var(--space-2) var(--space-3); border: 1px solid var(--control-border); border-radius: var(--radius-md); box-shadow: var(--shadow-inset); }
+  input:focus { outline: 2px solid transparent; border-color: var(--border-focus); box-shadow: var(--shadow-focus); }
+  .invalid { color: var(--field-error-text); }
+  input[aria-invalid] { border-color: var(--field-error-text); }
+  input:disabled { background: var(--surface-overlay); opacity: 0.6; }
+  .notice { color: var(--notice-error-fg); background: var(--notice-error-bg); padding: var(--space-3) var(--space-4); border-radius: var(--radius-xl); }
+  .scale { display: grid; grid-template-columns: auto auto 1fr; align-items: center; gap: var(--space-3); }
+  .scale i { background: var(--text-primary); height: var(--space-3); }
+  .prose { font: var(--text-lg)/var(--leading-relaxed) var(--font-serif); }
+  code { overflow-wrap: anywhere; }
+  @media (max-width: 440px) { .ground { padding: var(--space-4); } .scale { font-size: var(--text-sm); } }
 </style>
 </head>
 <body>
@@ -35,16 +57,29 @@
   <p>RigpAI makes tools for people and agents who work together. Write the name <b>RigpAI</b>, and say "rig-pie". In code, folders and addresses it is <code>rigpai</code>.</p>
 
   <h2>Logo</h2>
-  <p>A circle for a person, a square for an agent, and a gap where they share the work.</p>
+  <p>Two curves follow the same bend. The open path between them is part of <b>Current</b>. Pair it with the <b>Signature</b> wordmark as shown below. Select a logo to open its SVG.</p>
   <div class="row">
-    <div class="ground" data-theme="light"><img src="../assets/logo.svg" alt="RigpAI" height="48"><img src="../assets/logo-mark.svg" alt="The RigpAI mark" height="16"></div>
-    <div class="ground" data-theme="dark"><img src="../assets/logo-dark.svg" alt="RigpAI" height="48"><img src="../assets/logo-mark-dark.svg" alt="The RigpAI mark" height="16"></div>
+    <div class="ground proof" data-theme="light">
+      <a href="../assets/logo.svg"><img class="primary" src="../assets/logo.svg" alt="RigpAI, Aligned on light"></a>
+      <a class="square" href="../assets/logo-stacked.svg"><img src="../assets/logo-stacked.svg" alt="RigpAI, Stacked on light"></a>
+      <a class="marks" href="../assets/logo-mark.svg" aria-label="Current on light at 16, 24 and 32 pixels">
+        <img src="../assets/logo-mark.svg" alt="" width="16"><img src="../assets/logo-mark.svg" alt="" width="24"><img src="../assets/logo-mark.svg" alt="" width="32">
+      </a>
+    </div>
+    <div class="ground proof" data-theme="dark">
+      <a href="../assets/logo-dark.svg"><img class="primary" src="../assets/logo-dark.svg" alt="RigpAI, Aligned on dark"></a>
+      <a class="square" href="../assets/logo-stacked-dark.svg"><img src="../assets/logo-stacked-dark.svg" alt="RigpAI, Stacked on dark"></a>
+      <a class="marks" href="../assets/logo-mark-dark.svg" aria-label="Current on dark at 16, 24 and 32 pixels">
+        <img src="../assets/logo-mark-dark.svg" alt="" width="16"><img src="../assets/logo-mark-dark.svg" alt="" width="24"><img src="../assets/logo-mark-dark.svg" alt="" width="32">
+      </a>
+    </div>
   </div>
   <ul>
-    <li>Use the logo at 20px high or more. Below that, use the mark alone, down to 16px.</li>
-    <li>Leave space around it: at least a quarter of its height on every side.</li>
-    <li>Use the <code>-dark</code> files on a dark ground. Do not recolour, outline, tilt or rearrange the shapes.</li>
-    <li>Do not fill the gap. It is part of the mark.</li>
+    <li><b>Aligned</b> is the primary logo. Use <code>logo.svg</code> at least 20px high.</li>
+    <li><b>Stacked</b> fits square placements. Centre <code>logo-stacked.svg</code> at least 48px high, keeping its proportions.</li>
+    <li>At smaller sizes use <b>Current</b> alone, down to 16px. The <a href="../assets/favicon.svg">favicon</a> follows the browser’s colour preference.</li>
+    <li>Leave at least a quarter of the artwork’s height clear on each side. Use the <code>-dark</code> files on dark surfaces.</li>
+    <li>Keep the curves apart. Do not redraw the lettering, recolour the artwork or rearrange the pieces.</li>
   </ul>
 
   <h2>On a home screen, and in a shared link</h2>
@@ -81,8 +116,41 @@
   <p class="type" style="font-family: var(--font-mono); font-size: var(--text-2xl)">IBM Plex Mono, for paths and code</p>
   <p>File paths, references and anything a reader may copy letter by letter.</p>
 
-  <h2>Shape</h2>
-  <p>People are round and agents are square, in the logo and in every avatar. Do not swap them, and do not use the pair for anything else.</p>
+  <p class="prose">At 18px, regular Source Serif 4 gives longer passages space between lines. Keep paragraphs around 68 characters wide.</p>
+
+  <h2>Spacing</h2>
+  <p>The scale starts with a 4px step at the default font size. Use the smaller steps within controls and larger ones between groups.</p>
+  <div class="scale">
+    <code>--space-2</code><i style="width:var(--space-2)"></i><span>8px · Control padding</span>
+    <code>--space-4</code><i style="width:var(--space-4)"></i><span>16px · Related fields</span>
+    <code>--space-6</code><i style="width:var(--space-6)"></i><span>24px · Groups</span>
+    <code>--space-12</code><i style="width:var(--space-12)"></i><span>48px · Sections</span>
+  </div>
+
+  <h2>Fields and feedback</h2>
+  <p>Tab through the examples to see focus. Use <code>--control-border</code> for text fields and selects. Keep <code>--border-ui</code> for quiet dividers.</p>
+  <div class="row">
+    <div class="ground fields" data-theme="light">
+      <label>Project name<input value="Field notes" aria-describedby="hint-light"></label>
+      <small id="hint-light">Shown in the project list.</small>
+      <label class="invalid">Reference<input value="a3f2" readonly aria-invalid="true" aria-describedby="error-light"></label>
+      <small class="invalid" id="error-light">Use seven characters.</small>
+      <label>Owner<input value="Project team" disabled></label>
+      <div class="notice">Save failed. Try again.</div>
+    </div>
+    <div class="ground fields" data-theme="dark">
+      <label>Project name<input value="Field notes" aria-describedby="hint-dark"></label>
+      <small id="hint-dark">Shown in the project list.</small>
+      <label class="invalid">Reference<input value="a3f2" readonly aria-invalid="true" aria-describedby="error-dark"></label>
+      <small class="invalid" id="error-dark">Use seven characters.</small>
+      <label>Owner<input value="Project team" disabled></label>
+      <div class="notice">Save failed. Try again.</div>
+    </div>
+  </div>
+  <p>Use <code>--field-error-text</code> to explain how to correct a field. For a failed operation use <code>--notice-error-bg</code> and <code>--notice-error-fg</code>. Reserve <code>--danger-*</code> for an irreversible action such as “Delete permanently”.</p>
+
+  <h2>Avatars</h2>
+  <p>A circle identifies a person and a rounded square identifies an agent. Keep these shapes consistent across avatars.</p>
 
   <h2>The system</h2>
   <p>The palette, the scale of type, space, corners, shadows and motion are on <a href="system.html">the system page</a>. Every tool inherits them.</p>

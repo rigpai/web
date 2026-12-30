@@ -2,5 +2,5 @@
   <style>
     @media (prefers-color-scheme: dark) { svg { color: #86d3ba; } }
   </style>
-  <path fill-rule="evenodd" d="M9 1.5a7.5 7.5 0 1 0 0 15a7.5 7.5 0 1 0 0 -15zM10.5 10.5h12v12h-12z" fill="currentColor"/>
+  <path fill="currentColor" transform="translate(0 0) scale(1)" d="M1 16C1 9 5 2 12 2H20C12 4 13 16 1 16ZM23 8C23 15 19 22 12 22H4C12 20 11 8 23 8Z"/>
 </svg>

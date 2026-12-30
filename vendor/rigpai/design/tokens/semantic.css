@@ -19,13 +19,15 @@
   --text-secondary:  var(--neutral-600);
   --text-tertiary:   var(--neutral-500);
   --text-disabled:   var(--neutral-300);
-  --text-inverse:    var(--neutral-50);  /* on --surface-inverse and --notice-*-bg */
+  --text-inverse:    var(--neutral-50);  /* on --surface-inverse, success and warning notices */
   --text-accent:     var(--brand-700);
   --text-link:       var(--clay-700);
   --text-link-hover: var(--clay-800);
 
-  /* ── Borders ───────────────────────────────────────────────────── */
+  /* ── Borders and fields ───────────────────────────────────────────────────── */
   --border-ui:        var(--neutral-200);
+  --control-border:   var(--neutral-400);
+  --field-error-text: var(--red-600);
   --border-ui-strong: var(--neutral-300);
   --border-ui-subtle: var(--neutral-100);
   --border-focus:     var(--brand-500);
@@ -45,7 +47,7 @@
   --action-ghost-border:    var(--neutral-200);
 
   /* ── Danger ────────────────────────────────────────────────────── */
-  /* An action that cannot be undone, or a field that is not valid. A tool may
+  /* Only an action that cannot be undone. A tool may
      give these its own values. It may not use them for anything else, and a
      theme's accent may not restyle them. */
   --danger-bg:        var(--red-600);
@@ -78,6 +80,8 @@
   /* ── Notices ───────────────────────────────────────────────────── */
   --notice-success-bg: var(--green-800);  /* a toast that reports success */
   --notice-warning-bg: var(--amber-800);  /* a toast that warns */
+  --notice-error-bg:   var(--red-600);
+  --notice-error-fg:   var(--white);
 
   /* ── Avatars ───────────────────────────────────────────────────── */
   /* People and agents, with equal visual weight. Shape tells them apart
@@ -133,6 +137,8 @@
     --text-link-hover: var(--clay-200);
 
     --border-ui:        var(--neutral-700);
+    --control-border:   var(--neutral-400);
+    --field-error-text: var(--red-300);
     --border-ui-strong: var(--neutral-400);
     --border-ui-subtle: var(--neutral-800);
     --border-focus:     var(--brand-400);
@@ -175,6 +181,8 @@
 
     --notice-success-bg: var(--green-200);
     --notice-warning-bg: var(--amber-200);
+    --notice-error-bg:   var(--red-600);
+    --notice-error-fg:   var(--white);
 
     --avatar-human-bg:     var(--neutral-800);
     --avatar-human-fg:     var(--neutral-100);
@@ -212,6 +220,8 @@
   --text-link-hover: var(--clay-200);
 
   --border-ui:        var(--neutral-700);
+  --control-border:   var(--neutral-400);
+  --field-error-text: var(--red-300);
   --border-ui-strong: var(--neutral-400);
   --border-ui-subtle: var(--neutral-800);
   --border-focus:     var(--brand-400);
@@ -254,6 +264,8 @@
 
   --notice-success-bg: var(--green-200);
   --notice-warning-bg: var(--amber-200);
+  --notice-error-bg:   var(--red-600);
+  --notice-error-fg:   var(--white);
 
   --avatar-human-bg:     var(--neutral-800);
   --avatar-human-fg:     var(--neutral-100);
