@@ -3,7 +3,8 @@
 The public site of RigpAI, to be served at `rigp.ai`. It says what RigpAI is, shows its tools, and sends people to each
 one. RigpAI (say "rig-pie") makes tools for people and agents who work together.
 
-> **Not live yet.** [Launch](#launch) says which steps are left, and what each one waits for.
+> **Not live at `rigp.ai` yet.** A test copy is at [rigpai.github.io/web](https://rigpai.github.io/web/), and `main`
+> deploys to it. [Launch](#launch) says which steps are left, and what each one waits for.
 
 | Address | Serves |
 | --- | --- |
@@ -141,7 +142,7 @@ deploys what it made.
 
 Each step changes something live, so ask the owner before each one.
 
-- [ ] **1. Deploy to the test address**, `https://rigpai.github.io/web/`. Set the Pages source to GitHub Actions and
+- [x] **1. Deploy to the test address**, `https://rigpai.github.io/web/`. Set the Pages source to GitHub Actions and
       the repository variable `WEB_DEPLOY` to `true`, then run Deploy and review the site together. Waits for: the first
       pull request here.
 - [ ] **2. Open a pull request in `rigpai/infrastructure`** with the records: `A` and `AAAA` for `rigp.ai`, and a
@@ -173,7 +174,6 @@ Not part of the launch:
   of the page and no more, and the rest is in `.ts` and `.tsx` files, which are checked.
 - **The ruleset** that requires the `Test` and `Build` checks, in `rigpai/infrastructure`.
 - **Other domains.** Nothing redirects one yet. See [Add a domain](#add-a-domain).
-- **The deploy workflow has never run.** Launch step 1 is its first run.
 
 ## License
 
