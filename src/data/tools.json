@@ -6,8 +6,8 @@
 		"description": "A command-line tool that keeps a knowledge graph in a Git repository, written by people and agents together. It checks every change, so a broken link fails the way a broken build does.",
 		"page": "/yidam/",
 		"links": {
-			"quickstart": "https://yidam.goedelsoup.io/docs/quickstart/",
-			"documentation": "https://yidam.goedelsoup.io/docs/",
+			"quickstart": "https://yidam.rigp.ai/docs/quickstart/",
+			"documentation": "https://yidam.rigp.ai/docs/",
 			"source": "https://github.com/goedelsoup/yidam"
 		}
 	},
