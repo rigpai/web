@@ -3,7 +3,8 @@
 The public site of RigpAI, to be served at `rigp.ai`. It says what RigpAI is, shows its tools, and sends people to each
 one. RigpAI (say "rig-pie") makes tools for people and agents who work together.
 
-> **Not live yet.** [Launch](#launch) says which steps are left, and what each one waits for.
+> **Not live at `rigp.ai` yet.** A test copy is at [rigpai.github.io/web](https://rigpai.github.io/web/), and `main`
+> deploys to it. [Launch](#launch) says which steps are left, and what each one waits for.
 
 | Address | Serves |
 | --- | --- |
@@ -104,7 +105,7 @@ React.
 ### The design system
 
 [`vendor/rigpai/`](vendor/rigpai) is the `rigpai` bundle of
-[rigpai/design v0.1.0](https://github.com/rigpai/design/releases/tag/v0.1.0), unpacked and committed. A test compares
+[rigpai/design v0.2.0](https://github.com/rigpai/design/releases/tag/v0.2.0), unpacked and committed. A test compares
 every file with the `SHA256SUMS` that came with it, so a hand edit fails. Something missing from the brand belongs in
 `rigpai/design`, and not here.
 
@@ -129,7 +130,11 @@ To move to a newer release:
 | Build | axe finds no accessibility problem, in light and dark |
 | Build | No page asks another site for anything, and none ships JavaScript |
 | Build | Every page has one address, which starts with `https://rigp.ai/`, and the sitemap lists the same |
+| Build | Every page names the picture for a shared link, on `https://rigp.ai/`, and an icon for a home screen |
 | Build | Nothing is wider than a narrow phone, and Tab reaches the link that skips to the content |
+
+A change reaches `main` only through a pull request on which both jobs pass. The ruleset that requires this is managed
+in `rigpai/infrastructure`.
 
 [`links.yaml`](.github/workflows/links.yaml) asks other sites whether the linked addresses still answer. It runs
 weekly and by hand, and never on a pull request, so that someone else's outage cannot block a merge.
@@ -141,7 +146,7 @@ deploys what it made.
 
 Each step changes something live, so ask the owner before each one.
 
-- [ ] **1. Deploy to the test address**, `https://rigpai.github.io/web/`. Set the Pages source to GitHub Actions and
+- [x] **1. Deploy to the test address**, `https://rigpai.github.io/web/`. Set the Pages source to GitHub Actions and
       the repository variable `WEB_DEPLOY` to `true`, then run Deploy and review the site together. Waits for: the first
       pull request here.
 - [ ] **2. Open a pull request in `rigpai/infrastructure`** with the records: `A` and `AAAA` for `rigp.ai`, and a
@@ -165,15 +170,12 @@ Not part of the launch:
 
 ## Unfinished
 
-- **A social image and an app icon.** `rigpai/design` has neither yet, so shared links show no picture.
-- **The main button is this site's own.** The design system's `Button` is not a link, and its hover colours need
-  JavaScript. [`Action.tsx`](src/components/Action.tsx) is a link styled with the same roles, until `rigpai/design` has
-  one.
+- **The main button is this site's own.** The design system's `Button` can be a link, but its hover colours need
+  JavaScript, and this site ships none. [`Action.tsx`](src/components/Action.tsx) is a link styled with the same roles,
+  until `rigpai/design` has a stylesheet for components.
 - **The `.astro` files are not typechecked.** Astro's checker does not support TypeScript 7 yet. They hold the frame
   of the page and no more, and the rest is in `.ts` and `.tsx` files, which are checked.
-- **The ruleset** that requires the `Test` and `Build` checks, in `rigpai/infrastructure`.
 - **Other domains.** Nothing redirects one yet. See [Add a domain](#add-a-domain).
-- **The deploy workflow has never run.** Launch step 1 is its first run.
 
 ## License
 

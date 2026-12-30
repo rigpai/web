@@ -2,11 +2,13 @@
 // The frame of every page: its head, the header and the footer. The pages themselves are in `src/views/`.
 import '../../vendor/rigpai/design/tokens.css';
 import '../styles/site.css';
+import appIcon from '../../vendor/rigpai/design/assets/app-icon-180.png?url';
 import favicon from '../../vendor/rigpai/design/assets/favicon.svg?url';
+import social from '../../vendor/rigpai/design/assets/social.png?url';
 import { Footer } from '../components/Footer.tsx';
 import { Header } from '../components/Header.tsx';
 import { render } from '../lib/render.ts';
-import { canonical, launched, name } from '../lib/site.ts';
+import { absolute, canonical, launched, name } from '../lib/site.ts';
 
 // A page without a path is the "not found" page. It has no address of its own, and no search engine should keep it.
 const { title, description, path } = Astro.props;
@@ -27,8 +29,14 @@ const indexed = launched && path !== undefined;
 		<meta property="og:title" content={title} />
 		<meta property="og:description" content={description} />
 		{path !== undefined && <meta property="og:url" content={canonical(path)} />}
-		<meta name="twitter:card" content="summary" />
+		<meta property="og:image" content={absolute(social)} />
+		<meta property="og:image:type" content="image/png" />
+		<meta property="og:image:width" content="1200" />
+		<meta property="og:image:height" content="630" />
+		<meta property="og:image:alt" content={name} />
+		<meta name="twitter:card" content="summary_large_image" />
 		<link rel="icon" type="image/svg+xml" href={favicon} />
+		<link rel="apple-touch-icon" href={appIcon} />
 	</head>
 	<body>
 		<div class="page">
