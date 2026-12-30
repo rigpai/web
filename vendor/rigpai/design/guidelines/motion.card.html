@@ -1,0 +1,36 @@
+<!-- @dsCard group="Motion" viewport="700x120" name="Duration and easing" subtitle="Slow and deliberate: 200ms as a rule, and never a bounce. Reduced motion stops every duration" -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Duration and easing</title>
+<link rel="stylesheet" href="../styles.css">
+<style>
+  body { margin: 0; padding: 16px 20px; background: var(--surface-base); display: flex; flex-direction: column; gap: 10px; }
+  .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .chip { padding: 3px 10px; border: 1px solid var(--border-ui); border-radius: var(--radius-sm);
+    font-family: var(--font-mono); font-size: 10px; color: var(--text-secondary); display: flex; gap: 8px; align-items: center; }
+  .tok { color: var(--text-tertiary); }
+  .val { color: var(--text-primary); }
+  .head { font-family: var(--font-ui); font-size: 10px; font-weight: 500; color: var(--text-tertiary); letter-spacing: 0.1em; text-transform: uppercase; width: 80px; }
+</style>
+</head>
+<body>
+  <div class="row">
+    <div class="head">Duration</div>
+    <div class="chip"><span class="tok">instant</span><span class="val">0ms</span></div>
+    <div class="chip"><span class="tok">fast</span><span class="val">120ms</span></div>
+    <div class="chip"><span class="tok">base</span><span class="val">200ms ★</span></div>
+    <div class="chip"><span class="tok">slow</span><span class="val">350ms</span></div>
+    <div class="chip"><span class="tok">slower</span><span class="val">500ms</span></div>
+    <div class="chip"><span class="tok">glacial</span><span class="val">900ms</span></div>
+  </div>
+  <div class="row">
+    <div class="head">Easing</div>
+    <div class="chip"><span class="tok">standard</span><span class="val">ease-in-out ★</span></div>
+    <div class="chip"><span class="tok">decelerate</span><span class="val">ease-out, to enter</span></div>
+    <div class="chip"><span class="tok">accelerate</span><span class="val">ease-in, to leave</span></div>
+    <div class="chip"><span class="tok">sharp</span><span class="val">mechanical</span></div>
+  </div>
+</body>
+</html>

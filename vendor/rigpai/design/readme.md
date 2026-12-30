@@ -5,9 +5,13 @@ explains the layers.
 
 - Read `guidelines/brand.html` for the logo, colours and type. The logo files are in `assets/`, with an app icon
   and an image for shared links.
+- Read `guidelines/system.html` for what every tool shares: the palette, the type scale, space, corners, shadows and
+  motion. Each specimen on it is a `guidelines/*.card.html` file.
 - Load `tokens.css`, and use the roles in `tokens/semantic.css`. Do not use a palette colour from `tokens/colors.css` directly.
 - Import components from `index.js`. Each has a usage note beside it, in `components/<group>/<Name>.prompt.md`. The page that
   uses them provides React.
 - Dark mode follows the reader's system. `data-theme="dark"` or `data-theme="light"` on `<html>` forces one.
 - `--danger-*` marks only an action that cannot be undone. `--run-*` reports only the outcome of a run.
+- `--tone-1-*` and `--tone-2-*` are the brand's first and second hue, for a `Badge` or a `Tag`. A tone sets one label
+  apart from another, and means nothing by itself.
 - `tokens.json` has every token's final value, for tools that cannot read CSS.

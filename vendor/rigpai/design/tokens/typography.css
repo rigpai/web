@@ -12,8 +12,8 @@
   --font-serif:   'Source Serif 4', 'Georgia', serif;
   /* UI: labels and controls                                           */
   --font-ui:      'Atkinson Hyperlegible Next', system-ui, -apple-system, sans-serif;
-  /* Mono: paths, references and code. The reader's own, for now.      */
-  --font-mono:    ui-monospace, 'Courier New', monospace;
+  /* Mono: paths, references and code                                  */
+  --font-mono:    'IBM Plex Mono', ui-monospace, 'Courier New', monospace;
 
   /* ── Size scale ─────────────────────────────────────────────────── */
   --text-2xs:  0.625rem;   /* 10px */

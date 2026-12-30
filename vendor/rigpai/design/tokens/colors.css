@@ -6,19 +6,24 @@
 
 :root {
 
-  /* ── Neutral ── the ground of all surfaces, with a little pine ──── */
-  --neutral-950: #0d1714;
-  --neutral-900: #14231e;
-  --neutral-800: #20322c;
-  --neutral-700: #2f443d;
-  --neutral-600: #4c5f58;
-  --neutral-500: #586c64;
-  --neutral-400: #7f938b;
-  --neutral-300: #a7bbb3;
-  --neutral-200: #ccd9d4;
-  --neutral-100: #e3ebe7;
-  --neutral-50:  #f2f6f4;
-  --neutral-0:   #ffffff;
+  /* ── Neutral ── the ground of all surfaces: warm paper and warm text ──
+     A scale that every tool may share. Step 500 is the faintest that text
+     may use: it holds 4.5:1 on each of the three surfaces. */
+  --neutral-950: #0d0c0b;
+  --neutral-900: #181614;
+  --neutral-800: #2c2924;
+  --neutral-700: #413d36;
+  --neutral-600: #5a5449;
+  --neutral-500: #766c5f;
+  --neutral-400: #978d7e;
+  --neutral-300: #b9b0a1;
+  --neutral-200: #d5cfc4;
+  --neutral-100: #e8e4dc;
+  --neutral-50:  #f5f2eb;
+  --neutral-0:   #faf8f4;
+
+  /* ── White ── a raised surface, and text on a filled control ────── */
+  --white: #ffffff;
 
   /* ── Brand ── pine: the logo, and the main action ───────────────── */
   --brand-950: #0d2720;
@@ -32,11 +37,13 @@
   --brand-100: #b5e5d5;
   --brand-50:  #e6f3ee;
 
-  /* ── Clay ── links, and nothing else ────────────────────────────── */
+  /* ── Clay ── links, and the second tone ─────────────────────────── */
+  --clay-950: #2a0f08;
   --clay-800: #7d2c18;
   --clay-700: #a33d24;
   --clay-300: #f2a088;
   --clay-200: #f8c2b2;
+  --clay-50:  #fcefea;
 
   /* ── Red ── an action that cannot be undone, and a failed run ─────
      A cool red, to stay apart from clay. */

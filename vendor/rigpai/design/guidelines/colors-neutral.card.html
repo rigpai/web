@@ -1,0 +1,36 @@
+<!-- @dsCard group="Colors" viewport="700x110" name="Neutral" subtitle="Warm paper and warm text: the ground of every surface" -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Neutral</title>
+<link rel="stylesheet" href="../styles.css">
+<style>
+  body { margin: 0; padding: 16px 20px; background: var(--surface-base); display: flex; flex-direction: column; gap: 6px; }
+  .row { display: flex; gap: 4px; }
+  .sw { flex: 1; height: 42px; border-radius: var(--radius-sm); border: 1px solid var(--border-subtle); }
+  .lb { flex: 1; font-family: var(--font-mono); font-size: 9px; color: var(--text-tertiary); text-align: center; }
+  .head { font-family: var(--font-ui); font-size: 10px; font-weight: 500; color: var(--text-tertiary); letter-spacing: 0.1em; text-transform: uppercase; margin-top: 6px; }
+  .head:first-child { margin-top: 0; }
+</style>
+</head>
+<body>
+  <div class="row">
+    <div class="sw" style="background:var(--neutral-950)"></div>
+    <div class="sw" style="background:var(--neutral-900)"></div>
+    <div class="sw" style="background:var(--neutral-800)"></div>
+    <div class="sw" style="background:var(--neutral-700)"></div>
+    <div class="sw" style="background:var(--neutral-600)"></div>
+    <div class="sw" style="background:var(--neutral-500)"></div>
+    <div class="sw" style="background:var(--neutral-400)"></div>
+    <div class="sw" style="background:var(--neutral-300)"></div>
+    <div class="sw" style="background:var(--neutral-200)"></div>
+    <div class="sw" style="background:var(--neutral-100)"></div>
+    <div class="sw" style="background:var(--neutral-50)"></div>
+    <div class="sw" style="background:var(--neutral-0)"></div>
+  </div>
+  <div class="row">
+    <div class="lb">950</div><div class="lb">900</div><div class="lb">800</div><div class="lb">700</div><div class="lb">600</div><div class="lb">500</div><div class="lb">400</div><div class="lb">300</div><div class="lb">200</div><div class="lb">100</div><div class="lb">50</div><div class="lb">0</div>
+  </div>
+</body>
+</html>

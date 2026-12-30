@@ -7,11 +7,12 @@
 
 :root {
   /* ── Surfaces ──────────────────────────────────────────────────── */
-  --surface-base:    var(--neutral-50);  /* page background */
-  --surface-raised:  var(--neutral-0);  /* cards, panels, popovers */
-  --surface-overlay: var(--neutral-100);  /* subtle recessed areas */
+  --surface-base:    var(--neutral-0);  /* page background */
+  --surface-raised:  var(--white);  /* cards, panels, popovers */
+  --surface-overlay: var(--neutral-50);  /* subtle recessed areas */
   --surface-inverse: var(--neutral-900);  /* inverted chips */
   --surface-accent:  var(--brand-50);  /* accent-tinted surface */
+  --surface-scrim:   rgba(13, 12, 11, 0.48);  /* dims the page behind a dialog */
 
   /* ── Text ──────────────────────────────────────────────────────── */
   --text-primary:    var(--neutral-900);
@@ -34,12 +35,12 @@
   --action-bg:        var(--brand-600);
   --action-bg-hover:  var(--brand-500);
   --action-bg-active: var(--brand-700);
-  --action-fg:        var(--neutral-0);
+  --action-fg:        var(--white);
 
   /* ── Interactive: secondary ────────────────────────────────────── */
   --action-ghost-bg:        transparent;
-  --action-ghost-bg-hover:  var(--neutral-100);
-  --action-ghost-bg-active: var(--neutral-200);
+  --action-ghost-bg-hover:  var(--neutral-50);
+  --action-ghost-bg-active: var(--neutral-100);
   --action-ghost-fg:        var(--neutral-700);
   --action-ghost-border:    var(--neutral-200);
 
@@ -50,7 +51,7 @@
   --danger-bg:        var(--red-600);
   --danger-bg-hover:  var(--red-500);
   --danger-bg-active: var(--red-700);
-  --danger-fg:        var(--neutral-0);
+  --danger-fg:        var(--white);
   --danger-accent:    var(--red-200);
   --danger-text:      var(--red-600);
 
@@ -87,6 +88,18 @@
   --avatar-agent-bg:     var(--brand-50);
   --avatar-agent-fg:     var(--brand-800);
   --avatar-agent-border: var(--brand-300);
+
+  /* ── Tones ─────────────────────────────────────────────────────── */
+  /* A badge or a tag in one of the brand's hues. A tone has no meaning of
+     its own: it only sets one thing apart from another. It is numbered and
+     not named, because each brand has its own first and second hue. It does
+     not follow an accent theme, and it never stands for a status or a run. */
+  --tone-1-bg:     var(--brand-50);
+  --tone-1-fg:     var(--brand-800);
+  --tone-1-border: var(--brand-200);
+  --tone-2-bg:     var(--clay-50);
+  --tone-2-fg:     var(--clay-800);
+  --tone-2-border: var(--clay-200);
 }
 
 /* ── Dark ───────────────────────────────────────────────────────────
@@ -108,6 +121,7 @@
     --surface-overlay: var(--neutral-800);
     --surface-inverse: var(--neutral-50);
     --surface-accent:  var(--brand-950);
+    --surface-scrim:   rgba(13, 12, 11, 0.48);
 
     --text-primary:    var(--neutral-50);
     --text-secondary:  var(--neutral-200);
@@ -138,7 +152,7 @@
     --danger-bg:        var(--red-600);
     --danger-bg-hover:  var(--red-500);
     --danger-bg-active: var(--red-700);
-    --danger-fg:        var(--neutral-0);
+    --danger-fg:        var(--white);
     --danger-accent:    var(--red-800);
     --danger-text:      var(--red-300);
 
@@ -168,6 +182,13 @@
     --avatar-agent-bg:     var(--brand-950);
     --avatar-agent-fg:     var(--brand-100);
     --avatar-agent-border: var(--brand-600);
+
+    --tone-1-bg:     var(--brand-950);
+    --tone-1-fg:     var(--brand-200);
+    --tone-1-border: var(--brand-800);
+    --tone-2-bg:     var(--clay-950);
+    --tone-2-fg:     var(--clay-200);
+    --tone-2-border: var(--clay-800);
   }
 }
 
@@ -179,6 +200,7 @@
   --surface-overlay: var(--neutral-800);
   --surface-inverse: var(--neutral-50);
   --surface-accent:  var(--brand-950);
+  --surface-scrim:   rgba(13, 12, 11, 0.48);
 
   --text-primary:    var(--neutral-50);
   --text-secondary:  var(--neutral-200);
@@ -209,7 +231,7 @@
   --danger-bg:        var(--red-600);
   --danger-bg-hover:  var(--red-500);
   --danger-bg-active: var(--red-700);
-  --danger-fg:        var(--neutral-0);
+  --danger-fg:        var(--white);
   --danger-accent:    var(--red-800);
   --danger-text:      var(--red-300);
 
@@ -239,4 +261,11 @@
   --avatar-agent-bg:     var(--brand-950);
   --avatar-agent-fg:     var(--brand-100);
   --avatar-agent-border: var(--brand-600);
+
+  --tone-1-bg:     var(--brand-950);
+  --tone-1-fg:     var(--brand-200);
+  --tone-1-border: var(--brand-800);
+  --tone-2-bg:     var(--clay-950);
+  --tone-2-fg:     var(--clay-200);
+  --tone-2-border: var(--clay-800);
 }
