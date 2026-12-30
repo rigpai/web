@@ -14,6 +14,16 @@ export function href(path: Path): string {
 	return import.meta.env.BASE_URL.replace(/\/$/, '') + path;
 }
 
+/**
+ * The address of a built file, such as a picture, on the main domain. Another site fetches the picture of a shared
+ * link from there, so it cannot be a path.
+ */
+export function absolute(file: string): string {
+	const base = import.meta.env.BASE_URL;
+	if (!file.startsWith(base)) throw new Error(`${file} is not a file of this site`);
+	return `${address}/${file.slice(base.length)}`;
+}
+
 /** The one address a page is known by, always on the main domain. */
 export function canonical(path: Path): string {
 	return address + path;

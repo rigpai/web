@@ -73,6 +73,29 @@ describe.each(builds)('the site built for $name', ({ dir, base }) => {
 		expect(read('/404.html')).toContain('<meta name="robots" content="noindex">');
 	});
 
+	test('every page names the picture for a shared link, on the main domain, and an icon for a home screen', () => {
+		/** The width and height that a PNG file states. */
+		const size = (file: string) => {
+			const png = readFileSync(join(dir, file));
+			return [png.readUInt32BE(16), png.readUInt32BE(20)];
+		};
+		const content = (text: string, property: string) =>
+			text.match(new RegExp(`<meta property="${property}" content="([^"]*)"`))?.[1];
+		for (const file of html) {
+			const text = readFileSync(join(dir, file), 'utf8');
+			// Another site fetches the picture, so its address is whole, and never under the test address's path.
+			const picture = content(text, 'og:image') ?? '';
+			expect(picture, file).toMatch(/^https:\/\/rigp\.ai\/_astro\/social\.[\w-]+\.png$/);
+			expect(size(new URL(picture).pathname), file).toEqual([1200, 630]);
+			expect([content(text, 'og:image:width'), content(text, 'og:image:height')], file).toEqual(['1200', '630']);
+			expect(text, file).toContain('<meta name="twitter:card" content="summary_large_image">');
+			// A phone fetches the icon from the page it is on, so this one is a path, under the base.
+			const icon = text.match(/<link rel="apple-touch-icon" href="([^"]*)"/)?.[1] ?? '';
+			expect(icon.startsWith(`${base}_astro/app-icon-180.`), `${file}: ${icon}`).toBe(true);
+			expect(size(icon.slice(base.length)), file).toEqual([180, 180]);
+		}
+	});
+
 	test('the sitemap lists the same addresses', () => {
 		const listed = [...read('/sitemap.xml').matchAll(/<loc>(.*?)<\/loc>/g)].map((m) => m[1]);
 		expect(listed.toSorted()).toEqual(paths.map((path) => main + path).toSorted());

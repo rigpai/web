@@ -18,6 +18,7 @@
   code { font-family: var(--font-mono); font-size: 0.9em; }
   .row { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: var(--space-4); margin: var(--space-4) 0; }
   .ground { background: var(--surface-raised); color: var(--text-primary); border: 1px solid var(--border-ui); border-radius: var(--radius-lg); padding: var(--space-8); display: flex; align-items: center; gap: var(--space-6); }
+  .ground.own img { border: 1px solid var(--border-ui); }
   .swatches { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: var(--space-4); padding: 0; list-style: none; max-width: none; }
   .swatches i { display: block; height: 56px; border: 1px solid var(--border-ui); border-radius: var(--radius-md); margin-bottom: var(--space-2); }
   .swatches b { display: block; font-weight: var(--weight-semibold); }
@@ -42,6 +43,17 @@
     <li>Leave space around it: at least a quarter of its height on every side.</li>
     <li>Use the <code>-dark</code> files on a dark ground. Do not recolour, outline, tilt or rearrange the shapes.</li>
     <li>Do not fill the gap. It is part of the mark.</li>
+  </ul>
+
+  <h2>On a home screen, and in a shared link</h2>
+  <p>A home screen and a link preview have no dark mode to follow, and nothing behind them is ours. These two bring their own ground, in the light colours.</p>
+  <div class="row">
+    <div class="ground own"><img src="../assets/app-icon.svg" alt="The RigpAI app icon" height="96"><img src="../assets/social.svg" alt="The RigpAI social image" height="96"></div>
+  </div>
+  <ul>
+    <li><b>App icon.</b> Use <code>app-icon-180.png</code> for a phone's home screen, and <code>app-icon-192.png</code> and <code>app-icon-512.png</code> for a web app. Do not round its corners: the phone does. The mark stays inside the circle that a phone may crop to.</li>
+    <li><b>Social image.</b> Use <code>social.png</code>, 1200 by 630, as the picture of a shared link.</li>
+    <li>In a browser tab, use <code>favicon.svg</code>, which follows light and dark.</li>
   </ul>
 
   <h2>Beside a tool</h2>
