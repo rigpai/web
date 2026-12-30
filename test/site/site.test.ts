@@ -6,6 +6,7 @@ import { fileURLToPath } from 'node:url';
 import { AxeBuilder } from '@axe-core/playwright';
 import { type Browser, chromium, type Page } from 'playwright';
 import { afterAll, beforeAll, describe, expect, test } from 'vitest';
+import settings from '../../site.json' with { type: 'json' };
 import { pages } from '../../src/lib/pages.ts';
 import { type Served, serve } from './serve.ts';
 
@@ -71,6 +72,16 @@ describe.each(builds)('the site built for $name', ({ dir, base }) => {
 		// The "not found" page answers for every address without a page, so it names none.
 		expect(canonicals(read('/404.html'))).toEqual([]);
 		expect(read('/404.html')).toContain('<meta name="robots" content="noindex">');
+	});
+
+	test('pages and robots.txt ask search engines to stay away until launch, and not after it', () => {
+		const { launched } = settings;
+		for (const path of paths) {
+			expect(read(path).includes('<meta name="robots" content="noindex">'), path).toBe(!launched);
+		}
+		const robots = read('/robots.txt');
+		expect(robots.includes('Disallow: /'), 'robots.txt disallows').toBe(!launched);
+		expect(robots.includes(`Sitemap: ${main}/sitemap.xml`), 'robots.txt names the sitemap').toBe(launched);
 	});
 
 	test('every page names the picture for a shared link, on the main domain, and an icon for a home screen', () => {

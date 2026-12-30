@@ -3,8 +3,7 @@
 The public site of RigpAI, to be served at `rigp.ai`. It says what RigpAI is, shows its tools, and sends people to each
 one. RigpAI (say "rig-pie") makes tools for people and agents who work together.
 
-> **Live at [rigp.ai](https://rigp.ai/), and not finished launching.** Search engines are still asked to stay away.
-> [Launch](#launch) says which steps are left, and what each one waits for.
+> **Live at [rigp.ai](https://rigp.ai/).** [Launch](#launch) says which steps are left, and what each one waits for.
 
 | Address | Serves |
 | --- | --- |
@@ -99,8 +98,9 @@ React.
 - **The path is a setting.** `SITE_BASE` is `/` at `rigp.ai` and `/web/` at the test address. The deploy workflow asks
   GitHub Pages which one applies.
 - **Every page names its address on `rigp.ai`** as its canonical address, at the test address too.
-- **Until launch, search engines are asked to stay away.** While `launched` is `false` in [`site.json`](site.json),
-  every page says `noindex` and `robots.txt` disallows everything.
+- **One setting decides whether search engines may list the site.** `launched` in [`site.json`](site.json) is `true`.
+  While it is `false`, every page says `noindex` and `robots.txt` disallows everything. The "not found" page always
+  says `noindex`.
 
 ### The design system
 
@@ -130,6 +130,7 @@ To move to a newer release:
 | Build | axe finds no accessibility problem, in light and dark |
 | Build | No page asks another site for anything, and none ships JavaScript |
 | Build | Every page has one address, which starts with `https://rigp.ai/`, and the sitemap lists the same |
+| Build | Pages and `robots.txt` ask search engines to stay away exactly while `launched` is `false` |
 | Build | Every page names the picture for a shared link, on `https://rigp.ai/`, and an icon for a home screen |
 | Build | Nothing is wider than a narrow phone, and Tab reaches the link that skips to the content |
 
@@ -156,9 +157,8 @@ Each step changes something live, so ask the owner before each one.
       Waits for: 1.
 - [x] **3. Set the custom domain** `rigp.ai` in Pages first, then add the records at once. Waits for: 2. Since this
       step, `main` deploys to `rigp.ai`, and the test address redirects there.
-- [ ] **4. Turn on Enforce HTTPS** when the certificate is ready, which can take up to a day. Then set `launched` to
-      `true` in [`site.json`](site.json), which removes the search engine block. Waits for: 3. Enforce HTTPS is on,
-      and `launched` is still `false`.
+- [x] **4. Turn on Enforce HTTPS** when the certificate is ready, which can take up to a day. Then set `launched` to
+      `true` in [`site.json`](site.json), which removes the search engine block. Waits for: 3.
 - [ ] **5. Check** `https://rigp.ai`, `https://www.rigp.ai`, plain `http`, a deep page such as `/yidam/` with and
       without its final slash, and a missing page. Waits for: 4.
 - [ ] **6. Add the address** to the organization's GitHub profile. Waits for: 5.
