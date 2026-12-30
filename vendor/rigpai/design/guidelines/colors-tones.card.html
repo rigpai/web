@@ -1,0 +1,26 @@
+<!-- @dsCard group="Colors" viewport="700x130" name="Tones" subtitle="Two hues for a badge or a tag. A tone sets one label apart from another, and means nothing by itself" -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tones</title>
+<link rel="stylesheet" href="../styles.css">
+<style>
+  body { margin: 0; padding: 16px 20px; background: var(--surface-base); display: flex; flex-direction: column; gap: 12px; }
+  .row { display: flex; gap: 10px; align-items: center; }
+  .head { font-family: var(--font-ui); font-size: 10px; font-weight: 500; color: var(--text-tertiary); letter-spacing: 0.1em; text-transform: uppercase; width: 80px; }
+  .badge, .tag { font-family: var(--font-ui); font-size: var(--text-xs); line-height: 1.4; white-space: nowrap; border: 1px solid; }
+  .badge { padding: 2px 7px; border-radius: var(--radius-sm); font-weight: 500; }
+  .tag { padding: 3px 8px; border-radius: var(--radius-full); }
+  .t0 { background: var(--surface-overlay); color: var(--text-secondary); border-color: var(--border-ui); }
+  .t1 { background: var(--tone-1-bg); color: var(--tone-1-fg); border-color: var(--tone-1-border); }
+  .t2 { background: var(--tone-2-bg); color: var(--tone-2-fg); border-color: var(--tone-2-border); }
+  .tok { font-family: var(--font-mono); font-size: 10px; color: var(--text-tertiary); }
+</style>
+</head>
+<body>
+  <div class="row"><div class="head">Badge</div><span class="badge t0">default</span><span class="badge t1">tone-1</span><span class="badge t2">tone-2</span></div>
+  <div class="row"><div class="head">Tag</div><span class="tag t0">default</span><span class="tag t1">tone-1</span><span class="tag t2">tone-2</span></div>
+  <div class="row"><div class="head">Roles</div><span class="tok">--tone-1-bg · --tone-1-fg · --tone-1-border · and the same for tone-2</span></div>
+</body>
+</html>

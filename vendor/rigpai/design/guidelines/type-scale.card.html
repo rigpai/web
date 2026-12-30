@@ -1,0 +1,26 @@
+<!-- @dsCard group="Type" viewport="700x330" name="Type scale" subtitle="--text-xs to --text-5xl, in rem. Every tool uses the same steps" -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Type scale</title>
+<link rel="stylesheet" href="../styles.css">
+<style>
+  body { margin: 0; padding: 16px 28px; background: var(--surface-base); display: flex; flex-direction: column; gap: 2px; }
+  .row { display: flex; align-items: baseline; gap: 16px; }
+  .token { font-family: var(--font-mono); font-size: 10px; color: var(--text-tertiary); width: 80px; flex-shrink: 0; }
+  .sample { font-family: var(--font-ui); color: var(--text-primary); line-height: 1.3; }
+</style>
+</head>
+<body>
+  <div class="row"><div class="token">--text-xs</div><div class="sample" style="font-size:var(--text-xs)">Reference and metadata · 12px</div></div>
+  <div class="row"><div class="token">--text-sm</div><div class="sample" style="font-size:var(--text-sm)">Helper text and labels · 14px</div></div>
+  <div class="row"><div class="token">--text-base</div><div class="sample" style="font-size:var(--text-base)">Body text · 16px</div></div>
+  <div class="row"><div class="token">--text-lg</div><div class="sample" style="font-size:var(--text-lg)">Lead paragraph · 18px</div></div>
+  <div class="row"><div class="token">--text-xl</div><div class="sample" style="font-size:var(--text-xl)">Card title · 20px</div></div>
+  <div class="row"><div class="token">--text-2xl</div><div class="sample" style="font-size:var(--text-2xl)">Section heading · 24px</div></div>
+  <div class="row"><div class="token">--text-3xl</div><div class="sample" style="font-size:var(--text-3xl)">Page title · 30px</div></div>
+  <div class="row"><div class="token">--text-4xl</div><div class="sample" style="font-family:var(--font-display);font-weight:var(--weight-semibold);letter-spacing:var(--tracking-tight);font-size:var(--text-4xl)">Display heading · 36px</div></div>
+  <div class="row"><div class="token">--text-5xl</div><div class="sample" style="font-family:var(--font-display);font-weight:var(--weight-semibold);letter-spacing:var(--tracking-tight);line-height:1;font-size:var(--text-5xl)">Hero · 48px</div></div>
+</body>
+</html>

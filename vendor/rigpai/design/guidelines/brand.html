@@ -24,6 +24,8 @@
   .swatches b { display: block; font-weight: var(--weight-semibold); }
   .swatches span { color: var(--text-secondary); font-size: var(--text-sm); }
   .type { font-size: var(--text-3xl); line-height: var(--leading-tight); margin-bottom: var(--space-1); }
+  .tones { display: flex; gap: var(--space-2); }
+  .tones span { padding: 2px 7px; border: var(--border-thin) solid; border-radius: var(--radius-sm); font-size: var(--text-xs); font-weight: var(--weight-medium); line-height: 1.4; }
   a { color: var(--text-link); }
 </style>
 </head>
@@ -62,21 +64,28 @@
   <h2>Colour</h2>
   <ul class="swatches">
     <li><i style="background: var(--action-bg)"></i><b>Pine</b><span>The logo, and the main action on a page</span></li>
-    <li><i style="background: var(--text-link)"></i><b>Clay</b><span>Links, and nothing else</span></li>
-    <li><i style="background: var(--text-primary)"></i><b>Text</b><span>Headings and body</span></li>
-    <li><i style="background: var(--surface-base)"></i><b>Ground</b><span>The page</span></li>
+    <li><i style="background: var(--text-link)"></i><b>Clay</b><span>Links, and the second tone</span></li>
+    <li><i style="background: var(--text-primary)"></i><b>Text</b><span>Headings and body, in a warm black</span></li>
+    <li><i style="background: var(--surface-base)"></i><b>Ground</b><span>The page: warm paper</span></li>
     <li><i style="background: var(--danger-bg)"></i><b>Danger</b><span>Only an action that cannot be undone</span></li>
   </ul>
   <p>Each colour has a value for light and one for dark. In code, use the role, such as <code>--action-bg</code>, and never the colour behind it.</p>
+  <p>A badge or a tag may take a tone: pine first, clay second. A tone sets one label apart from another, and means nothing by itself. Do not use one for a status.</p>
+  <p class="tones"><span style="background: var(--tone-1-bg); color: var(--tone-1-fg); border-color: var(--tone-1-border)">tone-1</span><span style="background: var(--tone-2-bg); color: var(--tone-2-fg); border-color: var(--tone-2-border)">tone-2</span></p>
 
   <h2>Type</h2>
   <p class="type" style="font-family: var(--font-display); font-weight: var(--weight-semibold); letter-spacing: var(--tracking-tight)">Source Serif 4, for headings</p>
   <p>Semibold, set a little tight. Its regular weight is for long reading.</p>
   <p class="type">Atkinson Hyperlegible Next, for the rest</p>
   <p>Labels, buttons and short text. It was drawn to keep similar letters apart.</p>
+  <p class="type" style="font-family: var(--font-mono); font-size: var(--text-2xl)">IBM Plex Mono, for paths and code</p>
+  <p>File paths, references and anything a reader may copy letter by letter.</p>
 
   <h2>Shape</h2>
   <p>People are round and agents are square, in the logo and in every avatar. Do not swap them, and do not use the pair for anything else.</p>
+
+  <h2>The system</h2>
+  <p>The palette, the scale of type, space, corners, shadows and motion are on <a href="system.html">the system page</a>. Every tool inherits them.</p>
 </main>
 </body>
 </html>

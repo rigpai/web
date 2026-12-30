@@ -35,9 +35,9 @@ export function About() {
 				under the <a href={`${repository}/blob/main/LICENSE`}>MIT License</a>. Each tool has its own license.
 			</p>
 			<p>
-				The fonts are <a href={href('/licenses/source-serif-4.txt')}>Source Serif 4</a> and{' '}
-				<a href={href('/licenses/atkinson-hyperlegible-next.txt')}>Atkinson Hyperlegible Next</a>, each under the SIL
-				Open Font License.
+				The fonts are <a href={href('/licenses/source-serif-4.txt')}>Source Serif 4</a>,{' '}
+				<a href={href('/licenses/atkinson-hyperlegible-next.txt')}>Atkinson Hyperlegible Next</a> and{' '}
+				<a href={href('/licenses/ibm-plex-mono.txt')}>IBM Plex Mono</a>, each under the SIL Open Font License.
 			</p>
 		</article>
 	);
