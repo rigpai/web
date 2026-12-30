@@ -3,8 +3,8 @@
 The public site of RigpAI, to be served at `rigp.ai`. It says what RigpAI is, shows its tools, and sends people to each
 one. RigpAI (say "rig-pie") makes tools for people and agents who work together.
 
-> **Live at [rigp.ai](https://rigp.ai/), and not finished launching.** Search engines are still asked to stay away, and
-> plain `http` is not yet sent to `https`. [Launch](#launch) says which steps are left, and what each one waits for.
+> **Live at [rigp.ai](https://rigp.ai/), and not finished launching.** Search engines are still asked to stay away.
+> [Launch](#launch) says which steps are left, and what each one waits for.
 
 | Address | Serves |
 | --- | --- |
@@ -157,7 +157,8 @@ Each step changes something live, so ask the owner before each one.
 - [x] **3. Set the custom domain** `rigp.ai` in Pages first, then add the records at once. Waits for: 2. Since this
       step, `main` deploys to `rigp.ai`, and the test address redirects there.
 - [ ] **4. Turn on Enforce HTTPS** when the certificate is ready, which can take up to a day. Then set `launched` to
-      `true` in [`site.json`](site.json), which removes the search engine block. Waits for: 3.
+      `true` in [`site.json`](site.json), which removes the search engine block. Waits for: 3. Enforce HTTPS is on,
+      and `launched` is still `false`.
 - [ ] **5. Check** `https://rigp.ai`, `https://www.rigp.ai`, plain `http`, a deep page such as `/yidam/` with and
       without its final slash, and a missing page. Waits for: 4.
 - [ ] **6. Add the address** to the organization's GitHub profile. Waits for: 5.
