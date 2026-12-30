@@ -1,0 +1,220 @@
+/* The site's own layout. Every colour, size and font is a role or a token of the design system in vendor/rigpai. */
+* {
+	box-sizing: border-box;
+}
+html {
+	-webkit-text-size-adjust: 100%;
+	text-size-adjust: 100%;
+}
+body {
+	margin: 0;
+	background: var(--surface-base);
+	color: var(--text-primary);
+	font: var(--text-base) / var(--leading-relaxed) var(--font-ui);
+	overflow-wrap: break-word;
+}
+a {
+	color: var(--text-link);
+	text-underline-offset: 0.15em;
+}
+a:hover {
+	color: var(--text-link-hover);
+}
+:focus-visible {
+	outline: 2px solid var(--border-focus);
+	outline-offset: 2px;
+	border-radius: var(--radius-xs);
+}
+.page {
+	max-width: 72rem;
+	margin: 0 auto;
+	padding: 0 var(--space-6);
+}
+
+/* ── Header and footer ───────────────────────────────────────────── */
+.top {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--space-4);
+	padding: var(--space-6) 0;
+}
+.skip {
+	position: absolute;
+	left: var(--space-4);
+	top: var(--space-4);
+	padding: var(--space-2) var(--space-4);
+	background: var(--surface-raised);
+	border-radius: var(--radius-md);
+	transform: translateY(-200%);
+}
+.skip:focus {
+	transform: none;
+}
+.logo {
+	display: inline-flex;
+}
+.logo img {
+	display: block;
+}
+nav {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--space-2) var(--space-6);
+}
+nav a {
+	color: var(--text-primary);
+	text-decoration: none;
+}
+nav a:hover,
+nav a[aria-current] {
+	color: var(--text-primary);
+	text-decoration: underline;
+}
+footer {
+	border-top: 1px solid var(--border-ui);
+	padding: var(--space-8) 0 var(--space-12);
+	color: var(--text-secondary);
+	font-size: var(--text-sm);
+}
+
+/* ── Text ────────────────────────────────────────────────────────── */
+main {
+	padding: var(--space-12) 0 var(--space-16);
+}
+h1,
+h2,
+h3 {
+	margin: 0;
+	font-family: var(--font-display);
+	font-weight: var(--weight-semibold);
+	letter-spacing: var(--tracking-tight);
+	line-height: var(--leading-tight);
+	text-wrap: balance;
+}
+h1 {
+	font-size: clamp(var(--text-4xl), 4.4vw, var(--text-5xl));
+	line-height: 1.08;
+}
+h2 {
+	margin-top: var(--space-12);
+	font-size: var(--text-2xl);
+}
+h3 {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--space-3);
+	font-size: var(--text-2xl);
+}
+p,
+ul {
+	max-width: 38em;
+	margin: var(--space-3) 0 0;
+}
+ul {
+	padding-left: var(--space-5);
+}
+li + li {
+	margin-top: var(--space-2);
+}
+footer p {
+	max-width: none;
+}
+.lead {
+	margin-top: var(--space-6);
+	color: var(--text-secondary);
+	font-family: var(--font-serif);
+	font-size: var(--text-xl);
+	line-height: var(--leading-normal);
+}
+.eyebrow {
+	margin: 0 0 var(--space-2);
+	color: var(--text-secondary);
+	font-size: var(--text-sm);
+}
+code {
+	font-family: var(--font-mono);
+	font-size: 0.9em;
+}
+pre {
+	margin: var(--space-4) 0 0;
+	padding: var(--space-4);
+	overflow-x: auto;
+	background: var(--surface-overlay);
+	border-radius: var(--radius-md);
+	font: var(--text-sm) / var(--leading-normal) var(--font-mono);
+}
+pre code {
+	font-size: inherit;
+}
+.prose {
+	max-width: 44rem;
+}
+
+/* ── Actions and rows of links ───────────────────────────────────── */
+.actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--space-4) var(--space-6);
+	margin-top: var(--space-8);
+	max-width: none;
+}
+.action {
+	display: inline-flex;
+	align-items: center;
+	min-height: 44px;
+	padding: 0 var(--space-6);
+	background: var(--action-bg);
+	border-radius: var(--radius-md);
+	color: var(--action-fg);
+	font-weight: var(--weight-medium);
+	text-decoration: none;
+	transition: var(--transition-colors);
+}
+.action:hover {
+	background: var(--action-bg-hover);
+	color: var(--action-fg);
+}
+.action:active {
+	background: var(--action-bg-active);
+}
+.links {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--space-2) var(--space-5);
+	margin-top: var(--space-4);
+}
+
+/* ── Home: the statement beside the tools ────────────────────────── */
+.split {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: var(--space-12);
+}
+@media (min-width: 60rem) {
+	.split {
+		grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+		gap: var(--space-16);
+		align-items: start;
+	}
+}
+.cards {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: var(--space-5);
+}
+.cards h2.quiet {
+	margin: 0;
+	color: var(--text-secondary);
+	font: var(--weight-medium) var(--text-sm) / 1 var(--font-ui);
+	letter-spacing: var(--tracking-wide);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	* {
+		transition: none !important;
+	}
+}

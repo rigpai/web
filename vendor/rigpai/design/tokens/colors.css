@@ -1,0 +1,66 @@
+/* ─────────────────────────────────────────────────────────────────
+   Palette
+   Raw colours. Use the roles in semantic.css for all UI work.
+   A tool with a palette of its own replaces this file.
+   ───────────────────────────────────────────────────────────────── */
+
+:root {
+
+  /* ── Neutral ── the ground of all surfaces, with a little pine ──── */
+  --neutral-950: #0d1714;
+  --neutral-900: #14231e;
+  --neutral-800: #20322c;
+  --neutral-700: #2f443d;
+  --neutral-600: #4c5f58;
+  --neutral-500: #586c64;
+  --neutral-400: #7f938b;
+  --neutral-300: #a7bbb3;
+  --neutral-200: #ccd9d4;
+  --neutral-100: #e3ebe7;
+  --neutral-50:  #f2f6f4;
+  --neutral-0:   #ffffff;
+
+  /* ── Brand ── pine: the logo, and the main action ───────────────── */
+  --brand-950: #0d2720;
+  --brand-800: #123f35;
+  --brand-700: #114a3d;
+  --brand-600: #17594a;
+  --brand-500: #217060;
+  --brand-400: #4f9c88;
+  --brand-300: #6cbfa5;
+  --brand-200: #86d3ba;
+  --brand-100: #b5e5d5;
+  --brand-50:  #e6f3ee;
+
+  /* ── Clay ── links, and nothing else ────────────────────────────── */
+  --clay-800: #7d2c18;
+  --clay-700: #a33d24;
+  --clay-300: #f2a088;
+  --clay-200: #f8c2b2;
+
+  /* ── Red ── an action that cannot be undone, and a failed run ─────
+     A cool red, to stay apart from clay. */
+  --red-950: #2b0a14;
+  --red-800: #6f0f2a;
+  --red-700: #8c1235;
+  --red-600: #ad1a42;
+  --red-500: #c53058;
+  --red-300: #f4a3b5;
+  --red-200: #f3bcc8;
+  --red-50:  #fcebef;
+
+  /* ── Green ── a passed run ────────────────────────────────────────
+     Leans to yellow, to stay apart from pine. */
+  --green-950: #14240f;
+  --green-800: #2b5420;
+  --green-500: #4a8f38;
+  --green-200: #b5d9a8;
+  --green-50:  #edf6e9;
+
+  /* ── Amber ── a skipped run, and a warning ──────────────────────── */
+  --amber-950: #2a1e08;
+  --amber-800: #6b4300;
+  --amber-500: #b97a00;
+  --amber-200: #ecd098;
+  --amber-50:  #fdf3e1;
+}

@@ -1,0 +1,14 @@
+/* The design system, as one importable thing.
+ *
+ * Order matters: semantic.css uses the palette in colors.css, so it comes after it. A tool's
+ * bundle keeps this order.
+ */
+@import "./tokens/fonts.css";
+@import "./tokens/colors.css";
+@import "./tokens/typography.css";
+@import "./tokens/spacing.css";
+@import "./tokens/borders.css";
+@import "./tokens/shadows.css";
+@import "./tokens/motion.css";
+@import "./tokens/semantic.css";
+@import "./styles.css";

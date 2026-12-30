@@ -1,0 +1,24 @@
+[
+	{
+		"id": "yidam",
+		"name": "yidam",
+		"status": "Available",
+		"description": "A command-line tool that keeps a knowledge graph in a Git repository, written by people and agents together. It checks every change, so a broken link fails the way a broken build does.",
+		"page": "/yidam/",
+		"links": {
+			"quickstart": "https://yidam.goedelsoup.io/docs/quickstart/",
+			"documentation": "https://yidam.goedelsoup.io/docs/",
+			"source": "https://github.com/goedelsoup/yidam"
+		}
+	},
+	{
+		"id": "corpus-index",
+		"name": "Corpus index",
+		"status": "Live",
+		"description": "A public list of corpora, which are knowledge graphs kept with yidam. It says where each one lives, what it is, and how to install it.",
+		"links": {
+			"site": "https://tonpa.rigp.ai/",
+			"source": "https://github.com/rigpai/tonpa-index"
+		}
+	}
+]

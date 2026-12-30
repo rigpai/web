@@ -1,0 +1,242 @@
+/* ─────────────────────────────────────────────────────────────────
+   Roles
+   Named by role, not value. Use these everywhere in components. This file
+   is the contract: a tool may give a role its own value and add roles, and
+   may not rename one, remove one or change what it means.
+   ───────────────────────────────────────────────────────────────── */
+
+:root {
+  /* ── Surfaces ──────────────────────────────────────────────────── */
+  --surface-base:    var(--neutral-50);  /* page background */
+  --surface-raised:  var(--neutral-0);  /* cards, panels, popovers */
+  --surface-overlay: var(--neutral-100);  /* subtle recessed areas */
+  --surface-inverse: var(--neutral-900);  /* inverted chips */
+  --surface-accent:  var(--brand-50);  /* accent-tinted surface */
+
+  /* ── Text ──────────────────────────────────────────────────────── */
+  --text-primary:    var(--neutral-900);
+  --text-secondary:  var(--neutral-600);
+  --text-tertiary:   var(--neutral-500);
+  --text-disabled:   var(--neutral-300);
+  --text-inverse:    var(--neutral-50);  /* on --surface-inverse and --notice-*-bg */
+  --text-accent:     var(--brand-700);
+  --text-link:       var(--clay-700);
+  --text-link-hover: var(--clay-800);
+
+  /* ── Borders ───────────────────────────────────────────────────── */
+  --border-ui:        var(--neutral-200);
+  --border-ui-strong: var(--neutral-300);
+  --border-ui-subtle: var(--neutral-100);
+  --border-focus:     var(--brand-500);
+  --border-accent:    var(--brand-300);
+
+  /* ── Interactive: primary ──────────────────────────────────────── */
+  --action-bg:        var(--brand-600);
+  --action-bg-hover:  var(--brand-500);
+  --action-bg-active: var(--brand-700);
+  --action-fg:        var(--neutral-0);
+
+  /* ── Interactive: secondary ────────────────────────────────────── */
+  --action-ghost-bg:        transparent;
+  --action-ghost-bg-hover:  var(--neutral-100);
+  --action-ghost-bg-active: var(--neutral-200);
+  --action-ghost-fg:        var(--neutral-700);
+  --action-ghost-border:    var(--neutral-200);
+
+  /* ── Danger ────────────────────────────────────────────────────── */
+  /* An action that cannot be undone, or a field that is not valid. A tool may
+     give these its own values. It may not use them for anything else, and a
+     theme's accent may not restyle them. */
+  --danger-bg:        var(--red-600);
+  --danger-bg-hover:  var(--red-500);
+  --danger-bg-active: var(--red-700);
+  --danger-fg:        var(--neutral-0);
+  --danger-accent:    var(--red-200);
+  --danger-text:      var(--red-600);
+
+  /* ── Run status ────────────────────────────────────────────────── */
+  /* The outcome of a run: a test, a check, a measurement. `unmeasured` is
+     neutral, because it says something about the build and not the result. */
+  --run-passed-bg:         var(--green-50);
+  --run-passed-fg:         var(--green-800);
+  --run-passed-border:     var(--green-200);
+  --run-passed-fill:       var(--green-500);
+  --run-failed-bg:         var(--red-50);
+  --run-failed-fg:         var(--red-800);
+  --run-failed-border:     var(--red-200);
+  --run-failed-fill:       var(--red-500);
+  --run-skipped-bg:        var(--amber-50);
+  --run-skipped-fg:        var(--amber-800);
+  --run-skipped-border:    var(--amber-200);
+  --run-skipped-fill:      var(--amber-500);
+  --run-unmeasured-bg:     var(--neutral-50);
+  --run-unmeasured-fg:     var(--neutral-600);
+  --run-unmeasured-border: var(--neutral-200);
+  --run-unmeasured-fill:   var(--neutral-200);
+
+  /* ── Notices ───────────────────────────────────────────────────── */
+  --notice-success-bg: var(--green-800);  /* a toast that reports success */
+  --notice-warning-bg: var(--amber-800);  /* a toast that warns */
+
+  /* ── Avatars ───────────────────────────────────────────────────── */
+  /* People and agents, with equal visual weight. Shape tells them apart
+     first; the tint only supports it. */
+  --avatar-human-bg:     var(--neutral-100);
+  --avatar-human-fg:     var(--neutral-800);
+  --avatar-human-border: var(--neutral-300);
+  --avatar-agent-bg:     var(--brand-50);
+  --avatar-agent-fg:     var(--brand-800);
+  --avatar-agent-border: var(--brand-300);
+}
+
+/* ── Dark ───────────────────────────────────────────────────────────
+   The same roles on a dark ground. Selected two ways, and the two blocks
+   must stay identical; `test/tokens.test.mjs` compares them:
+
+     @media (prefers-color-scheme: dark)  the reader's preference, on a
+                                          root that names no theme
+     [data-theme="dark"]                  forced, on <html> or a subtree
+
+   `data-theme="light"` on <html> opts out of the preference. */
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    color-scheme: dark;
+
+    --surface-base:    var(--neutral-950);
+    --surface-raised:  var(--neutral-900);
+    --surface-overlay: var(--neutral-800);
+    --surface-inverse: var(--neutral-50);
+    --surface-accent:  var(--brand-950);
+
+    --text-primary:    var(--neutral-50);
+    --text-secondary:  var(--neutral-200);
+    --text-tertiary:   var(--neutral-300);
+    --text-disabled:   var(--neutral-600);
+    --text-inverse:    var(--neutral-900);
+    --text-accent:     var(--brand-300);
+    --text-link:       var(--clay-300);
+    --text-link-hover: var(--clay-200);
+
+    --border-ui:        var(--neutral-700);
+    --border-ui-strong: var(--neutral-400);
+    --border-ui-subtle: var(--neutral-800);
+    --border-focus:     var(--brand-400);
+    --border-accent:    var(--brand-600);
+
+    --action-bg:        var(--brand-200);
+    --action-bg-hover:  var(--brand-100);
+    --action-bg-active: var(--brand-300);
+    --action-fg:        var(--neutral-950);
+
+    --action-ghost-bg:        transparent;
+    --action-ghost-bg-hover:  var(--neutral-800);
+    --action-ghost-bg-active: var(--neutral-700);
+    --action-ghost-fg:        var(--neutral-200);
+    --action-ghost-border:    var(--neutral-700);
+
+    --danger-bg:        var(--red-600);
+    --danger-bg-hover:  var(--red-500);
+    --danger-bg-active: var(--red-700);
+    --danger-fg:        var(--neutral-0);
+    --danger-accent:    var(--red-800);
+    --danger-text:      var(--red-300);
+
+    --run-passed-bg:         var(--green-950);
+    --run-passed-fg:         var(--green-200);
+    --run-passed-border:     var(--green-800);
+    --run-passed-fill:       var(--green-500);
+    --run-failed-bg:         var(--red-950);
+    --run-failed-fg:         var(--red-200);
+    --run-failed-border:     var(--red-800);
+    --run-failed-fill:       var(--red-500);
+    --run-skipped-bg:        var(--amber-950);
+    --run-skipped-fg:        var(--amber-200);
+    --run-skipped-border:    var(--amber-800);
+    --run-skipped-fill:      var(--amber-500);
+    --run-unmeasured-bg:     var(--neutral-800);
+    --run-unmeasured-fg:     var(--neutral-300);
+    --run-unmeasured-border: var(--neutral-700);
+    --run-unmeasured-fill:   var(--neutral-700);
+
+    --notice-success-bg: var(--green-200);
+    --notice-warning-bg: var(--amber-200);
+
+    --avatar-human-bg:     var(--neutral-800);
+    --avatar-human-fg:     var(--neutral-100);
+    --avatar-human-border: var(--neutral-600);
+    --avatar-agent-bg:     var(--brand-950);
+    --avatar-agent-fg:     var(--brand-100);
+    --avatar-agent-border: var(--brand-600);
+  }
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --surface-base:    var(--neutral-950);
+  --surface-raised:  var(--neutral-900);
+  --surface-overlay: var(--neutral-800);
+  --surface-inverse: var(--neutral-50);
+  --surface-accent:  var(--brand-950);
+
+  --text-primary:    var(--neutral-50);
+  --text-secondary:  var(--neutral-200);
+  --text-tertiary:   var(--neutral-300);
+  --text-disabled:   var(--neutral-600);
+  --text-inverse:    var(--neutral-900);
+  --text-accent:     var(--brand-300);
+  --text-link:       var(--clay-300);
+  --text-link-hover: var(--clay-200);
+
+  --border-ui:        var(--neutral-700);
+  --border-ui-strong: var(--neutral-400);
+  --border-ui-subtle: var(--neutral-800);
+  --border-focus:     var(--brand-400);
+  --border-accent:    var(--brand-600);
+
+  --action-bg:        var(--brand-200);
+  --action-bg-hover:  var(--brand-100);
+  --action-bg-active: var(--brand-300);
+  --action-fg:        var(--neutral-950);
+
+  --action-ghost-bg:        transparent;
+  --action-ghost-bg-hover:  var(--neutral-800);
+  --action-ghost-bg-active: var(--neutral-700);
+  --action-ghost-fg:        var(--neutral-200);
+  --action-ghost-border:    var(--neutral-700);
+
+  --danger-bg:        var(--red-600);
+  --danger-bg-hover:  var(--red-500);
+  --danger-bg-active: var(--red-700);
+  --danger-fg:        var(--neutral-0);
+  --danger-accent:    var(--red-800);
+  --danger-text:      var(--red-300);
+
+  --run-passed-bg:         var(--green-950);
+  --run-passed-fg:         var(--green-200);
+  --run-passed-border:     var(--green-800);
+  --run-passed-fill:       var(--green-500);
+  --run-failed-bg:         var(--red-950);
+  --run-failed-fg:         var(--red-200);
+  --run-failed-border:     var(--red-800);
+  --run-failed-fill:       var(--red-500);
+  --run-skipped-bg:        var(--amber-950);
+  --run-skipped-fg:        var(--amber-200);
+  --run-skipped-border:    var(--amber-800);
+  --run-skipped-fill:      var(--amber-500);
+  --run-unmeasured-bg:     var(--neutral-800);
+  --run-unmeasured-fg:     var(--neutral-300);
+  --run-unmeasured-border: var(--neutral-700);
+  --run-unmeasured-fill:   var(--neutral-700);
+
+  --notice-success-bg: var(--green-200);
+  --notice-warning-bg: var(--amber-200);
+
+  --avatar-human-bg:     var(--neutral-800);
+  --avatar-human-fg:     var(--neutral-100);
+  --avatar-human-border: var(--neutral-600);
+  --avatar-agent-bg:     var(--brand-950);
+  --avatar-agent-fg:     var(--brand-100);
+  --avatar-agent-border: var(--brand-600);
+}

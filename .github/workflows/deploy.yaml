@@ -1,0 +1,52 @@
+# Builds the site and deploys it to GitHub Pages, from main only. The job that builds may only read, and another job
+# deploys what it made.
+name: Deploy
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions: {}
+# One at a time, and never stop one halfway.
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+jobs:
+  build:
+    name: Build
+    # The variable is set once Pages is turned on. Until then, this workflow is skipped. See README.md, "Launch".
+    if: github.ref == 'refs/heads/main' && vars.WEB_DEPLOY == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      # To ask Pages which address the site has.
+      pages: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: jdx/mise-action@52c224d3fd1306f28093070a2459b5ad26d3fcf7 # v5.8.0
+      - run: npm ci --ignore-scripts --omit=dev
+      # The path is /web at the test address, and empty once the custom domain is set.
+      - id: pages
+        uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
+      - run: npx astro build --outDir dist/site
+        env:
+          SITE_BASE: ${{ steps.pages.outputs.base_path }}/
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: dist/site
+  deploy:
+    name: Deploy
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

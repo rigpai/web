@@ -1,0 +1,6 @@
+{
+	"extends": "../tsconfig.json",
+	// A test that finds nothing at an index fails anyway.
+	"compilerOptions": { "noUncheckedIndexedAccess": false },
+	"include": ["."]
+}

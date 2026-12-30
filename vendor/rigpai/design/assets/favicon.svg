@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" color="#17594a" aria-label="RigpAI">
+  <style>
+    @media (prefers-color-scheme: dark) { svg { color: #86d3ba; } }
+  </style>
+  <path fill-rule="evenodd" d="M9 1.5a7.5 7.5 0 1 0 0 15a7.5 7.5 0 1 0 0 -15zM10.5 10.5h12v12h-12z" fill="currentColor"/>
+</svg>

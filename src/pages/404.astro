@@ -1,0 +1,8 @@
+---
+import Base from '../layouts/Base.astro';
+import { notFound as page } from '../lib/pages.ts';
+import { render } from '../lib/render.ts';
+import { NotFound } from '../views/NotFound.tsx';
+---
+
+<Base {...page}><Fragment set:html={render(NotFound, {})} /></Base>

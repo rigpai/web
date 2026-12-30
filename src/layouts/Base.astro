@@ -1,0 +1,40 @@
+---
+// The frame of every page: its head, the header and the footer. The pages themselves are in `src/views/`.
+import '../../vendor/rigpai/design/tokens.css';
+import '../styles/site.css';
+import favicon from '../../vendor/rigpai/design/assets/favicon.svg?url';
+import { Footer } from '../components/Footer.tsx';
+import { Header } from '../components/Header.tsx';
+import { render } from '../lib/render.ts';
+import { canonical, launched, name } from '../lib/site.ts';
+
+// A page without a path is the "not found" page. It has no address of its own, and no search engine should keep it.
+const { title, description, path } = Astro.props;
+const indexed = launched && path !== undefined;
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>{title}</title>
+		<meta name="description" content={description} />
+		{path !== undefined && <link rel="canonical" href={canonical(path)} />}
+		{!indexed && <meta name="robots" content="noindex" />}
+		<meta property="og:type" content="website" />
+		<meta property="og:site_name" content={name} />
+		<meta property="og:title" content={title} />
+		<meta property="og:description" content={description} />
+		{path !== undefined && <meta property="og:url" content={canonical(path)} />}
+		<meta name="twitter:card" content="summary" />
+		<link rel="icon" type="image/svg+xml" href={favicon} />
+	</head>
+	<body>
+		<div class="page">
+			<Fragment set:html={render(Header, { current: path })} />
+			<main id="content"><slot /></main>
+			<Fragment set:html={render(Footer, {})} />
+		</div>
+	</body>
+</html>
