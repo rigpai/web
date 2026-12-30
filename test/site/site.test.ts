@@ -1,10 +1,10 @@
 // Opens both builds in a browser, as a visitor would, and checks what the README promises about every page.
 // Run `mise run build` first.
-import { existsSync, readFileSync, readdirSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { AxeBuilder } from '@axe-core/playwright';
-import { type Browser, type Page, chromium } from 'playwright';
+import { type Browser, chromium, type Page } from 'playwright';
 import { afterAll, beforeAll, describe, expect, test } from 'vitest';
 import { pages } from '../../src/lib/pages.ts';
 import { type Served, serve } from './serve.ts';

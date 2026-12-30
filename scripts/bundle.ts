@@ -3,7 +3,7 @@
 // vendor/rigpai/SHA256SUMS came with the release and lists a checksum for each file. vendor/rigpai.lock.json records
 // the checksum of that list, so that editing a file and its line in the list together is noticed too.
 import { createHash } from 'node:crypto';
-import { readFileSync, readdirSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { join, relative } from 'node:path';
 
 const sha256 = (path: string) => createHash('sha256').update(readFileSync(path)).digest('hex');
