@@ -1,0 +1,12 @@
+{
+	"$schema": "https://biomejs.dev/schemas/1.9.4/schema.json",
+	"files": {
+		// vendor/ is a copy of a release, and has to stay as it was published.
+		"ignore": ["node_modules/**", "dist/**", "vendor/**", ".astro/**", "screenshots/**", "package-lock.json"]
+	},
+	"json": { "parser": { "allowComments": true } },
+	// Oxlint does the linting.
+	"linter": { "enabled": false },
+	"formatter": { "lineWidth": 120 },
+	"javascript": { "formatter": { "quoteStyle": "single" } }
+}

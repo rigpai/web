@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RigpAI brand</title>
+<link rel="icon" href="../assets/favicon.svg">
+<link rel="stylesheet" href="../tokens.css">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--surface-base); color: var(--text-primary); font: var(--text-base)/var(--leading-relaxed) var(--font-ui); }
+  main { max-width: 960px; margin: 0 auto; padding: var(--space-12) var(--space-6); }
+  h1, h2 { font-family: var(--font-display); font-weight: var(--weight-semibold); letter-spacing: var(--tracking-tight); line-height: var(--leading-tight); }
+  h1 { font-size: var(--text-5xl); margin: 0 0 var(--space-3); }
+  h2 { font-size: var(--text-2xl); margin: var(--space-12) 0 var(--space-3); }
+  p, ul { max-width: 68ch; margin: 0 0 var(--space-4); }
+  ul { padding-left: var(--space-5); }
+  code { font-family: var(--font-mono); font-size: 0.9em; }
+  .row { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: var(--space-4); margin: var(--space-4) 0; }
+  .ground { background: var(--surface-raised); color: var(--text-primary); border: 1px solid var(--border-ui); border-radius: var(--radius-lg); padding: var(--space-8); display: flex; align-items: center; gap: var(--space-6); }
+  .swatches { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: var(--space-4); padding: 0; list-style: none; max-width: none; }
+  .swatches i { display: block; height: 56px; border: 1px solid var(--border-ui); border-radius: var(--radius-md); margin-bottom: var(--space-2); }
+  .swatches b { display: block; font-weight: var(--weight-semibold); }
+  .swatches span { color: var(--text-secondary); font-size: var(--text-sm); }
+  .type { font-size: var(--text-3xl); line-height: var(--leading-tight); margin-bottom: var(--space-1); }
+  a { color: var(--text-link); }
+</style>
+</head>
+<body>
+<main>
+  <h1>RigpAI</h1>
+  <p>RigpAI makes tools for people and agents who work together. Write the name <b>RigpAI</b>, and say "rig-pie". In code, folders and addresses it is <code>rigpai</code>.</p>
+
+  <h2>Logo</h2>
+  <p>A circle for a person, a square for an agent, and a gap where they share the work.</p>
+  <div class="row">
+    <div class="ground" data-theme="light"><img src="../assets/logo.svg" alt="RigpAI" height="48"><img src="../assets/logo-mark.svg" alt="The RigpAI mark" height="16"></div>
+    <div class="ground" data-theme="dark"><img src="../assets/logo-dark.svg" alt="RigpAI" height="48"><img src="../assets/logo-mark-dark.svg" alt="The RigpAI mark" height="16"></div>
+  </div>
+  <ul>
+    <li>Use the logo at 20px high or more. Below that, use the mark alone, down to 16px.</li>
+    <li>Leave space around it: at least a quarter of its height on every side.</li>
+    <li>Use the <code>-dark</code> files on a dark ground. Do not recolour, outline, tilt or rearrange the shapes.</li>
+    <li>Do not fill the gap. It is part of the mark.</li>
+  </ul>
+
+  <h2>Beside a tool</h2>
+  <p>A tool keeps its own name and logo. RigpAI appears next to it only as a quiet line of text, in the tool's own interface font: "Example, a RigpAI tool". Do not put the two logos side by side.</p>
+
+  <h2>Colour</h2>
+  <ul class="swatches">
+    <li><i style="background: var(--action-bg)"></i><b>Pine</b><span>The logo, and the main action on a page</span></li>
+    <li><i style="background: var(--text-link)"></i><b>Clay</b><span>Links, and nothing else</span></li>
+    <li><i style="background: var(--text-primary)"></i><b>Text</b><span>Headings and body</span></li>
+    <li><i style="background: var(--surface-base)"></i><b>Ground</b><span>The page</span></li>
+    <li><i style="background: var(--danger-bg)"></i><b>Danger</b><span>Only an action that cannot be undone</span></li>
+  </ul>
+  <p>Each colour has a value for light and one for dark. In code, use the role, such as <code>--action-bg</code>, and never the colour behind it.</p>
+
+  <h2>Type</h2>
+  <p class="type" style="font-family: var(--font-display); font-weight: var(--weight-semibold); letter-spacing: var(--tracking-tight)">Source Serif 4, for headings</p>
+  <p>Semibold, set a little tight. Its regular weight is for long reading.</p>
+  <p class="type">Atkinson Hyperlegible Next, for the rest</p>
+  <p>Labels, buttons and short text. It was drawn to keep similar letters apart.</p>
+
+  <h2>Shape</h2>
+  <p>People are round and agents are square, in the logo and in every avatar. Do not swap them, and do not use the pair for anything else.</p>
+</main>
+</body>
+</html>

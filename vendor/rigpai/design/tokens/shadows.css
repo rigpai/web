@@ -1,0 +1,35 @@
+/* ─────────────────────────────────────────────────────────────────
+   Shadows
+   Minimal elevation. The system values flatness over drama.
+   Only xs and sm are used on most surfaces; lg only for modals.
+   ───────────────────────────────────────────────────────────────── */
+
+:root {
+  --shadow-none: none;
+
+  --shadow-xs:
+    0 1px 2px 0 rgba(13, 23, 20, 0.06);
+
+  --shadow-sm:
+    0 1px 3px 0 rgba(13, 23, 20, 0.08),
+    0 1px 2px -1px rgba(13, 23, 20, 0.08);
+
+  --shadow-md:
+    0 4px 6px -1px rgba(13, 23, 20, 0.07),
+    0 2px 4px -2px rgba(13, 23, 20, 0.07);
+
+  --shadow-lg:
+    0 10px 20px -4px rgba(13, 23, 20, 0.10),
+    0 4px 6px -4px rgba(13, 23, 20, 0.06);
+
+  --shadow-xl:
+    0 20px 40px -8px rgba(13, 23, 20, 0.12),
+    0 8px 12px -4px rgba(13, 23, 20, 0.08);
+
+  --shadow-inset:
+    inset 0 1px 2px rgba(13, 23, 20, 0.06);
+
+  /* The ring around a focused control */
+  --shadow-focus:
+    0 0 0 3px rgba(33, 112, 96, 0.40);
+}

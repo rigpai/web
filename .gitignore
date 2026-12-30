@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.astro/
+screenshots/
+*.log
+.DS_Store
+mise.local.toml

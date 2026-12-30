@@ -1,0 +1,23 @@
+{
+	"compilerOptions": {
+		"target": "es2024",
+		"module": "preserve",
+		"moduleResolution": "bundler",
+		"jsx": "react-jsx",
+		"types": ["node", "astro/client"],
+		"noEmit": true,
+		"strict": true,
+		"noUncheckedIndexedAccess": true,
+		"exactOptionalPropertyTypes": true,
+		// Node runs the scripts as they are, by removing the types.
+		"allowImportingTsExtensions": true,
+		"erasableSyntaxOnly": true,
+		"verbatimModuleSyntax": true,
+		"resolveJsonModule": true,
+		// The design system's index.js is JavaScript. Its components have their types beside them.
+		"allowJs": true,
+		"checkJs": false,
+		"skipLibCheck": true
+	},
+	"include": ["src", "scripts", "astro.config.ts", "vitest.config.ts"]
+}

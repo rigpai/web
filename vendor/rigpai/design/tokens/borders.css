@@ -1,0 +1,43 @@
+/* ─────────────────────────────────────────────────────────────────
+   Borders & Radius
+   Borders are 1px. Controls round to 8px, and what holds them a little more.
+   ───────────────────────────────────────────────────────────────── */
+
+:root {
+
+  /* ── Corner radii ────────────────────────────────────────────────── */
+  --radius-none: 0px;
+  --radius-xs:   3px;
+  --radius-sm:   4px;
+  --radius-md:   8px;
+  --radius-lg:   10px;
+  --radius-xl:   12px;
+  --radius-2xl:  16px;
+  --radius-full: 9999px;
+
+  /* ── Border widths ───────────────────────────────────────────────── */
+  --border-thin:  1px;
+  --border-base:  1px;
+  --border-thick: 2px;
+
+  /* ── Border colour roles ─────────────────────────────────────────── */
+  --border-subtle:  var(--neutral-100);
+  --border-default: var(--neutral-200);
+  --border-strong:  var(--neutral-300);
+}
+
+/* ── Dark ── selected as semantic.css's dark set is, and identical between
+   the two blocks; `test/tokens.test.mjs` compares them. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    --border-subtle:  var(--neutral-800);
+    --border-default: var(--neutral-700);
+    --border-strong:  var(--neutral-400);
+  }
+}
+
+[data-theme="dark"] {
+  --border-subtle:  var(--neutral-800);
+  --border-default: var(--neutral-700);
+  --border-strong:  var(--neutral-400);
+}

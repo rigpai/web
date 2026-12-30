@@ -1,0 +1,31 @@
+{
+	"break": {
+		"commands": [
+			"git init -q streamflow && cd streamflow",
+			"yidam init --example streamflow",
+			"mv .yidam/corpus/concept/low-flow.yml .yidam/corpus/concept/low-flow-statistics.yml",
+			"yidam graph-check"
+		],
+		"exit": 1,
+		"output": [
+			"Checked 8 instances across 3 classes — 5 clean, 3 with issues:",
+			"",
+			"  .yidam/corpus/concept/hydropeaking.yml",
+			"    - broken link: ./low-flow.yml",
+			"  .yidam/corpus/concept/instream-flow-right.yml",
+			"    - broken link: ./low-flow.yml",
+			"  .yidam/corpus/gage/canyon-outlet.yml",
+			"    - broken link: ../concept/low-flow.yml",
+			"Error: 3 instance(s) have issues"
+		]
+	},
+	"repair": {
+		"commands": [
+			"mv .yidam/corpus/concept/low-flow-statistics.yml .yidam/corpus/concept/low-flow.yml",
+			"yidam rename concept/low-flow concept/low-flow-statistics",
+			"yidam graph-check"
+		],
+		"exit": 0,
+		"output": ["Checked 8 instances across 3 classes — all clean."]
+	}
+}
