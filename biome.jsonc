@@ -1,12 +1,24 @@
 {
-	"$schema": "https://biomejs.dev/schemas/1.9.4/schema.json",
+	"$schema": "https://biomejs.dev/schemas/2.6.12/schema.json",
 	"files": {
 		// vendor/ is a copy of a release, and has to stay as it was published.
-		"ignore": ["node_modules/**", "dist/**", "vendor/**", ".astro/**", "screenshots/**", "package-lock.json"]
+		"includes": [
+			"**",
+			"!**/node_modules",
+			"!**/dist",
+			"!**/vendor",
+			"!**/.astro",
+			"!**/screenshots",
+			"!**/package-lock.json"
+		]
 	},
 	"json": { "parser": { "allowComments": true } },
 	// Oxlint does the linting.
 	"linter": { "enabled": false },
 	"formatter": { "lineWidth": 120 },
-	"javascript": { "formatter": { "quoteStyle": "single" } }
+	"javascript": { "formatter": { "quoteStyle": "single" } },
+	// Biome 2 can also format these two. They stay as they are written: a table with aligned columns changes on every
+	// line when one cell grows, and the workflows keep the quotes they share with the other repositories.
+	"markdown": { "formatter": { "enabled": false } },
+	"yaml": { "formatter": { "enabled": false } }
 }

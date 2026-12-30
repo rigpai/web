@@ -1,6 +1,6 @@
 // Serves a built site the way GitHub Pages does, under the path it was built for.
 import { existsSync, readFileSync, statSync } from 'node:fs';
-import { type Server, createServer } from 'node:http';
+import { createServer, type Server } from 'node:http';
 import type { AddressInfo } from 'node:net';
 import { extname, join, normalize } from 'node:path';
 

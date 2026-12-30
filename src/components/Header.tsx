@@ -1,7 +1,7 @@
-import logoDark from '../../vendor/rigpai/design/assets/logo-dark.svg?url';
 import logo from '../../vendor/rigpai/design/assets/logo.svg?url';
+import logoDark from '../../vendor/rigpai/design/assets/logo-dark.svg?url';
 import { about } from '../lib/pages.ts';
-import { type Path, href, organization } from '../lib/site.ts';
+import { href, organization, type Path } from '../lib/site.ts';
 import { tools } from '../lib/tools.ts';
 
 /** The logo and the main links. `current` is the path of the page being shown. */

@@ -2,7 +2,7 @@
 // never on a pull request, so that someone else's outage cannot block a merge. Run `mise run build` first.
 //
 // usage: node scripts/external-links.ts
-import { readFileSync, readdirSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import settings from '../site.json' with { type: 'json' };
