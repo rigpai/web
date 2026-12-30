@@ -21,7 +21,7 @@ export function sitemap(address: string, pages: Page[]): string {
 /** A short guide for agents, in the format of llmstxt.org. */
 export function llms(address: string, pages: Page[], tools: Tool[]): string {
 	const toolLines = tools.map((tool) => {
-		const where = tool.page ? `${address}${tool.page}` : tool.links.source;
+		const where = tool.page ? `${address}${tool.page}` : (tool.links.site ?? tool.links.source);
 		return `- [${tool.name}](${where}): ${tool.description} Status: ${tool.status}.`;
 	});
 	const pageLines = pages

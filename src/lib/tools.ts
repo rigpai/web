@@ -6,7 +6,7 @@ export interface Tool {
 	/** Lower case, never shown, and never changed once a page uses it. */
 	id: string;
 	name: string;
-	/** A few words on whether it can be used today, such as "Available" or "Not live yet". */
+	/** A word or two on whether it can be used today, such as "Available", "Live" or "Not live yet". */
 	status: string;
 	/** What it is, for someone who has never heard of it. */
 	description: string;
@@ -14,6 +14,8 @@ export interface Tool {
 	page?: Path;
 	links: {
 		source: string;
+		/** The tool itself, if it is a site. The link shows the address's host. */
+		site?: string;
 		quickstart?: string;
 		documentation?: string;
 	};

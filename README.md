@@ -58,7 +58,7 @@ Edit [`src/data/tools.json`](src/data/tools.json). The home page, the menu and `
 }
 ```
 
-`links` may also have `quickstart` and `documentation`. `page` is the tool's page on this site, if it has one. List only
+`links` may also have `quickstart`, `documentation` and `site`, for a tool that is itself a site. `page` is the tool's page on this site, if it has one. List only
 a tool that is public.
 
 **When an address changes**, change it in this file. yidam's addresses will change when it moves to the organization

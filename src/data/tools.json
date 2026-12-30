@@ -14,9 +14,10 @@
 	{
 		"id": "corpus-index",
 		"name": "Corpus index",
-		"status": "Not live yet",
+		"status": "Live",
 		"description": "A public list of corpora, which are knowledge graphs kept with yidam. It says where each one lives, what it is, and how to install it.",
 		"links": {
+			"site": "https://tonpa.rigp.ai/",
 			"source": "https://github.com/rigpai/tonpa-index"
 		}
 	}
