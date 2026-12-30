@@ -18,7 +18,7 @@ export function Header({ current }: { current?: Path }) {
 			<a className="logo" href={href('/')}>
 				<picture>
 					<source srcSet={logoDark} media="(prefers-color-scheme: dark)" />
-					<img src={logo} alt="RigpAI, home" width="117" height="28" />
+					<img src={logo} alt="RigpAI, home" width="109" height="28" />
 				</picture>
 			</a>
 			<nav aria-label="Main">
