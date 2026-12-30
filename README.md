@@ -3,7 +3,7 @@
 The public site of RigpAI, to be served at `rigp.ai`. It says what RigpAI is, shows its tools, and sends people to each
 one. RigpAI (say "rig-pie") makes tools for people and agents who work together.
 
-> **Live at [rigp.ai](https://rigp.ai/).** [Launch](#launch) says which steps are left, and what each one waits for.
+> **Live at [rigp.ai](https://rigp.ai/).** Every merge into `main` deploys to it.
 
 | Address | Serves |
 | --- | --- |
@@ -145,7 +145,8 @@ deploys what it made.
 
 ## Launch
 
-Each step changes something live, so ask the owner before each one.
+The launch is finished, on 30 December 2026. The steps stay as a record of the order, which matters if the site ever
+moves. Each one changes something live, so ask the owner before repeating one.
 
 - [x] **1. Deploy to the test address**, `https://rigpai.github.io/web/`. Set the Pages source to GitHub Actions and
       the repository variable `WEB_DEPLOY` to `true`, then run Deploy and review the site together. Waits for: the first
@@ -159,9 +160,9 @@ Each step changes something live, so ask the owner before each one.
       step, `main` deploys to `rigp.ai`, and the test address redirects there.
 - [x] **4. Turn on Enforce HTTPS** when the certificate is ready, which can take up to a day. Then set `launched` to
       `true` in [`site.json`](site.json), which removes the search engine block. Waits for: 3.
-- [ ] **5. Check** `https://rigp.ai`, `https://www.rigp.ai`, plain `http`, a deep page such as `/yidam/` with and
+- [x] **5. Check** `https://rigp.ai`, `https://www.rigp.ai`, plain `http`, a deep page such as `/yidam/` with and
       without its final slash, and a missing page. Waits for: 4.
-- [ ] **6. Add the address** to the organization's GitHub profile. Waits for: 5.
+- [x] **6. Add the address** to the organization's GitHub profile. Waits for: 5.
 
 Not part of the launch:
 
