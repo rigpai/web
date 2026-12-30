@@ -104,7 +104,7 @@ React.
 ### The design system
 
 [`vendor/rigpai/`](vendor/rigpai) is the `rigpai` bundle of
-[rigpai/design v0.1.0](https://github.com/rigpai/design/releases/tag/v0.1.0), unpacked and committed. A test compares
+[rigpai/design v0.2.0](https://github.com/rigpai/design/releases/tag/v0.2.0), unpacked and committed. A test compares
 every file with the `SHA256SUMS` that came with it, so a hand edit fails. Something missing from the brand belongs in
 `rigpai/design`, and not here.
 
@@ -165,10 +165,9 @@ Not part of the launch:
 
 ## Unfinished
 
-- **A social image and an app icon.** `rigpai/design` has neither yet, so shared links show no picture.
-- **The main button is this site's own.** The design system's `Button` is not a link, and its hover colours need
-  JavaScript. [`Action.tsx`](src/components/Action.tsx) is a link styled with the same roles, until `rigpai/design` has
-  one.
+- **The main button is this site's own.** The design system's `Button` can be a link, but its hover colours need
+  JavaScript, and this site ships none. [`Action.tsx`](src/components/Action.tsx) is a link styled with the same roles,
+  until `rigpai/design` has a stylesheet for components.
 - **The `.astro` files are not typechecked.** Astro's checker does not support TypeScript 7 yet. They hold the frame
   of the page and no more, and the rest is in `.ts` and `.tsx` files, which are checked.
 - **The ruleset** that requires the `Test` and `Build` checks, in `rigpai/infrastructure`.
