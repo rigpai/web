@@ -2,7 +2,7 @@
 	"name": "RigpAI",
 	"address": "https://rigp.ai",
 	"testAddress": "https://rigpai.github.io/web",
-	"launched": false,
+	"launched": true,
 	"organization": "https://github.com/rigpai",
 	"repository": "https://github.com/rigpai/web"
 }
