@@ -130,7 +130,11 @@ To move to a newer release:
 | Build | axe finds no accessibility problem, in light and dark |
 | Build | No page asks another site for anything, and none ships JavaScript |
 | Build | Every page has one address, which starts with `https://rigp.ai/`, and the sitemap lists the same |
+| Build | Every page names the picture for a shared link, on `https://rigp.ai/`, and an icon for a home screen |
 | Build | Nothing is wider than a narrow phone, and Tab reaches the link that skips to the content |
+
+A change reaches `main` only through a pull request on which both jobs pass. The ruleset that requires this is managed
+in `rigpai/infrastructure`.
 
 [`links.yaml`](.github/workflows/links.yaml) asks other sites whether the linked addresses still answer. It runs
 weekly and by hand, and never on a pull request, so that someone else's outage cannot block a merge.
@@ -171,7 +175,6 @@ Not part of the launch:
   until `rigpai/design` has a stylesheet for components.
 - **The `.astro` files are not typechecked.** Astro's checker does not support TypeScript 7 yet. They hold the frame
   of the page and no more, and the rest is in `.ts` and `.tsx` files, which are checked.
-- **The ruleset** that requires the `Test` and `Build` checks, in `rigpai/infrastructure`.
 - **Other domains.** Nothing redirects one yet. See [Add a domain](#add-a-domain).
 
 ## License
