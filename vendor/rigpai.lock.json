@@ -1,6 +1,6 @@
 {
-	"release": "https://github.com/rigpai/design/releases/tag/v0.4.0",
-	"archive": "rigpai-v0.4.0.tar.gz",
-	"archiveSha256": "a6640ebf47bfbf621bcce3de8f8787c0641569efa9c0d5b53ca80b883a86852f",
-	"sumsSha256": "f08323874aa6c7993b8d9440c0f0ceadec41367f57be56b430d1f10dd427b34a"
+	"release": "https://github.com/rigpai/design/releases/tag/v0.5.1",
+	"archive": "rigpai-v0.5.1.tar.gz",
+	"archiveSha256": "32d3d9ce997e8fbdc4c801b848c5978efc650d9a80a90fb9028d3f06c450b37a",
+	"sumsSha256": "4f7fc79734cf8574a88b762bc4103f5f949a1192c1169adb4f4499186d84abca"
 }

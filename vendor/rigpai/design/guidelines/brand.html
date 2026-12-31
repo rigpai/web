@@ -7,6 +7,8 @@
 <link rel="icon" href="../assets/favicon.svg">
 <link rel="stylesheet" href="../tokens.css">
 <style>
+  /* Keep the light previews on a light root. Only the dark examples override it. */
+  :root { color-scheme: only light; }
   * { box-sizing: border-box; }
   body { margin: 0; background: var(--surface-base); color: var(--text-primary); font: var(--text-base)/var(--leading-relaxed) var(--font-ui); }
   main { max-width: 960px; margin: 0 auto; padding: var(--space-12) var(--space-6); }
