@@ -17,7 +17,7 @@ a {
 	color: var(--text-link);
 	text-underline-offset: 0.15em;
 }
-a:hover {
+a:where(:hover) {
 	color: var(--text-link-hover);
 }
 :focus-visible {
@@ -161,25 +161,6 @@ pre code {
 	gap: var(--space-4) var(--space-6);
 	margin-top: var(--space-8);
 	max-width: none;
-}
-.action {
-	display: inline-flex;
-	align-items: center;
-	min-height: 44px;
-	padding: 0 var(--space-6);
-	background: var(--action-bg);
-	border-radius: var(--radius-md);
-	color: var(--action-fg);
-	font-weight: var(--weight-medium);
-	text-decoration: none;
-	transition: var(--transition-colors);
-}
-.action:hover {
-	background: var(--action-bg-hover);
-	color: var(--action-fg);
-}
-.action:active {
-	background: var(--action-bg-active);
 }
 .links {
 	display: flex;

@@ -10,6 +10,7 @@ explains the layers.
 - Load `tokens.css`, and use the roles in `tokens/semantic.css`. Do not use a palette colour from `tokens/colors.css` directly.
 - Import components from `index.js`. Each has a usage note beside it, in `components/<group>/<Name>.prompt.md`. The page that
   uses them provides React.
+- The stylesheet handles hover, press and tooltip visibility in static HTML. React callbacks still need JavaScript.
 - Dark mode follows the reader's system. `data-theme="dark"` or `data-theme="light"` on `<html>` forces one.
 - Use `--control-border` for text fields and selects, `--field-error-text` for validation and `--notice-error-*` for failed operations.
 - `--danger-*` marks only an action that cannot be undone. `--run-*` reports only the outcome of a run.

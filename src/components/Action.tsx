@@ -1,13 +1,15 @@
 import type { ReactNode } from 'react';
+import { Button } from '../../vendor/rigpai/design/index.js';
 
-/**
- * The main action on a page, as a link. The design system's `Button` can be a link too, but its hover colours need
- * JavaScript, and this site ships none, so this is a link styled with the same roles. README.md lists it as a gap.
- */
+/** Keep the page action large enough to tap and let long labels wrap. */
 export function Action({ href, children }: { href: string; children: ReactNode }) {
 	return (
-		<a className="action" href={href}>
+		<Button
+			href={href}
+			size="lg"
+			style={{ minHeight: 44, padding: '0 var(--space-6)', fontSize: 'inherit', whiteSpace: 'normal' }}
+		>
 			{children}
-		</a>
+		</Button>
 	);
 }

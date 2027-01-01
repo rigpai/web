@@ -119,6 +119,28 @@ describe.each(builds)('the site built for $name', ({ dir, base }) => {
 		await close();
 	});
 
+	test.each(['light', 'dark'] as const)('in %s, the main action responds without JavaScript', async (colorScheme) => {
+		const { page, close } = await open('/', { colorScheme, javaScriptEnabled: false, reducedMotion: 'reduce' });
+		try {
+			const action = page.getByRole('link', { name: 'Try yidam' });
+			const colours = () =>
+				action.evaluate((el) => {
+					const { backgroundColor, color } = getComputedStyle(el);
+					return { backgroundColor, color };
+				});
+			const rest = await colours();
+			await action.hover();
+			const hover = await colours();
+			await page.mouse.down();
+			const press = await colours();
+			expect(new Set([rest.backgroundColor, hover.backgroundColor, press.backgroundColor]).size).toBe(3);
+			expect(hover.color).toBe(rest.color);
+			expect(press.color).toBe(rest.color);
+		} finally {
+			await close();
+		}
+	});
+
 	test.each(['light', 'dark'] as const)('in %s, no page asks another site for anything', async (colorScheme) => {
 		for (const path of everywhere) {
 			const { requests, close } = await open(path, { colorScheme });
