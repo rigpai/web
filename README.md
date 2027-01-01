@@ -105,7 +105,7 @@ React.
 ### The design system
 
 [`vendor/rigpai/`](vendor/rigpai) is the `rigpai` bundle of
-[rigpai/design v0.6.2](https://github.com/rigpai/design/releases/tag/v0.6.2), unpacked and committed. A test compares
+[rigpai/design v0.7.0](https://github.com/rigpai/design/releases/tag/v0.7.0), unpacked and committed. A test compares
 every file with the `SHA256SUMS` that came with it, so a hand edit fails. Something missing from the brand belongs in
 `rigpai/design`, and not here.
 
