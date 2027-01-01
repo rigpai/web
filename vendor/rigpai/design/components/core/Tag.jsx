@@ -1,19 +1,14 @@
 import React from 'react';
+import { tagStyles } from './labelStyles.js';
 
 export function Tag({ children, onRemove, variant = 'default', disabled = false }) {
-  const variantStyles = {
-    default: { background: 'var(--surface-overlay)', color: 'var(--text-primary)', border: '1px solid var(--border-ui)' },
-    'tone-1': { background: 'var(--tone-1-bg)', color: 'var(--tone-1-fg)', border: '1px solid var(--tone-1-border)' },
-    'tone-2': { background: 'var(--tone-2-bg)', color: 'var(--tone-2-fg)', border: '1px solid var(--tone-2-border)' },
-  };
-
   return (
     <span style={{
       display: 'inline-flex', alignItems: 'center', gap: '5px',
       padding: '3px 8px', borderRadius: 'var(--radius-full)',
       fontFamily: 'var(--font-ui)', fontSize: 'var(--text-xs)', fontWeight: 400,
       lineHeight: 1.4, whiteSpace: 'nowrap',
-      ...(variantStyles[variant] || variantStyles.default),
+      ...(tagStyles[variant] || tagStyles.default),
     }}>
       {children}
       {onRemove && !disabled && (
