@@ -1,16 +1,11 @@
-Line coverage as a bar with three states — covered, uncovered, and **unmeasured**.
+Show how much of a measured group is covered. Use `features` to name the areas or groups
+included in the measurement. Pass an empty list to omit the scope.
 
 ```jsx
-<CoverageBar label="This change" covered={41} uncovered={7} unmeasured={0} features={['reports']} />
-<CoverageBar label="This change" covered={0} uncovered={0} unmeasured={128} features={['reports']} />
+<CoverageBar label="Delivery coverage" covered={30} uncovered={10} unmeasured={10} features={['North', 'East']} />
+<CoverageBar label="Delivery coverage" covered={0} uncovered={0} unmeasured={10} features={[]} />
 ```
 
-**Unmeasured is not a coverage gap.** It is lines in files the build did not compile — a
-statement about the build, not about the tests. It is drawn in the neutral family, is
-excluded from the percentage, and the second example above reads *"not measured"* rather than
-`0%`.
-
-**`features` is required.** A coverage number whose build is unstated cannot be read: a pull
-request compiles the light default, so the feature-gated paths are absent from the measurement
-entirely. The component prints the feature set beneath the bar whether or not anything was
-unmeasured.
+The first bar reads **75%** because 30 of the 40 measured locations have service.
+The remaining 10 locations appear in the neutral segment. When no locations have been
+measured, the bar reads **not measured**.
