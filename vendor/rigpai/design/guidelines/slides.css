@@ -1,0 +1,120 @@
+/* Size the deck once. All typography and spacing scale with its width. */
+* { box-sizing: border-box; }
+body, h1, h2, h3, p, figure, ol, dl, dd { margin: 0; }
+body {
+  background: var(--surface-overlay);
+  color: var(--text-primary);
+  font-family: var(--font-ui);
+}
+main {
+  position: relative;
+  container-type: inline-size;
+  width: 100%;
+  margin: auto;
+  counter-reset: chapter;
+}
+section {
+  position: relative;
+  background: var(--surface-base);
+  aspect-ratio: 16 / 9;
+  padding: 5.6cqw 7cqw;
+  font-size: 2.45cqw;
+  line-height: 1.32;
+  text-wrap: pretty;
+}
+h1, h2, h3, strong, dt {
+  font-family: var(--font-display);
+  font-weight: var(--weight-semibold);
+  line-height: 1.08;
+  letter-spacing: var(--tracking-tight);
+}
+h1 { font-size: 7.2cqw; }
+h2 { font-size: 5.2cqw; }
+h3, dt, li strong { font-size: 3.25cqw; }
+h3, dt { color: var(--text-accent); }
+h3 + p, figcaption { margin-top: 1.1cqw; }
+p + h3 { margin-top: 3cqw; }
+small, figcaption, code, li::before { font-family: var(--font-mono); }
+small, figcaption { font-size: 1.8cqw; color: var(--text-secondary); }
+img { display: block; width: 100%; }
+[data-theme="light"] .dark, [data-theme="dark"] .light { display: none; }
+.cover, .figure, .columns, dl { display: grid; align-items: center; }
+.cover { grid-template-columns: 1fr 31cqw; gap: 4cqw; }
+.cover p, .closing p, .divider p {
+  margin-top: 2.6cqw;
+  font-size: 2.8cqw;
+  color: var(--text-secondary);
+}
+ol, dl, .columns { margin-top: 6cqw; }
+ol { counter-reset: topic; list-style: none; padding: 0; }
+li {
+  counter-increment: topic;
+  display: grid;
+  grid-template-columns: 8cqw 32cqw 1fr;
+  align-items: center;
+  margin-block: 5cqw;
+  color: var(--text-secondary);
+  font-size: 2.3cqw;
+}
+li::before { content: counter(topic, decimal-leading-zero); color: var(--text-accent); }
+li strong { color: var(--text-primary); }
+.divider {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-left: 39cqw;
+  background: var(--surface-accent);
+  counter-increment: chapter;
+}
+.divider::before {
+  content: counter(chapter, decimal-leading-zero);
+  position: absolute;
+  left: 6cqw;
+  font: var(--weight-regular) 19cqw/1 var(--font-display);
+  color: var(--text-accent);
+}
+.divider h2, .closing h2 { font-size: 6.2cqw; }
+.columns { grid-template-columns: 1fr 1fr; gap: 7cqw; align-items: start; }
+.compare img { height: 10cqw; object-fit: contain; object-position: left; margin-bottom: 4cqw; }
+dl { grid-template-columns: 1fr 1fr; gap: 3.8cqw 4cqw; font-size: 2.25cqw; }
+.figure { grid-template-columns: 1fr 1fr; gap: 5cqw; }
+.figure strong { font-size: 14cqw; color: var(--text-accent); }
+.figure p { margin-top: 2cqw; }
+.visual .columns { grid-template-columns: 51cqw 1fr; gap: 5cqw; font-size: 2.3cqw; }
+.visual img { border: 1px solid var(--border-ui); }
+.closing img { width: 16cqw; margin-bottom: 10cqw; }
+.closing p { max-width: 74cqw; }
+section > small { position: absolute; bottom: 6cqw; left: 7cqw; }
+
+nav:not([hidden]) {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2);
+  flex-wrap: wrap;
+}
+button {
+  background: var(--surface-raised);
+  border: 1px solid var(--border-ui);
+  border-radius: var(--radius-sm);
+  color: inherit;
+  font: inherit;
+  padding: var(--space-2);
+  cursor: pointer;
+}
+button:focus-visible { outline: 3px solid var(--border-focus); }
+button:disabled { opacity: 0.55; cursor: default; }
+output { font-family: var(--font-mono); }
+@media screen {
+  .presenting body { display: grid; min-height: 100dvh; grid-template-rows: 1fr auto; }
+  .presenting main { width: min(100%, calc((100dvh - 4rem) * 16 / 9)); }
+  /* Keep the dividers in the counter sequence while hiding inactive slides. */
+  .presenting section:not(.current) { position: absolute; inset: 0; visibility: hidden; }
+}
+@page { size: 1280px 720px; margin: 0; }
+@media print {
+  nav:not([hidden]) { display: none; }
+  section { break-after: page; print-color-adjust: exact; }
+  section:last-child { break-after: auto; }
+}

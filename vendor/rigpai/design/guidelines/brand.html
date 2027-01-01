@@ -21,7 +21,7 @@
   .row { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: var(--space-4); margin: var(--space-4) 0; }
   .ground { background: var(--surface-raised); color: var(--text-primary); border: 1px solid var(--border-ui); border-radius: var(--radius-lg); padding: var(--space-8); display: grid; gap: var(--space-6); }
   .ground.own { grid-template-columns: 1fr 1.905fr; align-items: center; gap: var(--space-4); }
-  .ground.own img { display: block; width: 100%; border: 1px solid var(--border-ui); }
+  .ground.own img, .social img { display: block; width: 100%; border: 1px solid var(--border-ui); }
   .swatches { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: var(--space-4); padding: 0; list-style: none; max-width: none; }
   .swatches i { display: block; height: 56px; border: 1px solid var(--border-ui); border-radius: var(--radius-md); margin-bottom: var(--space-2); }
   .swatches b { display: block; font-weight: var(--weight-semibold); }
@@ -98,9 +98,16 @@
   </div>
   <ul>
     <li><b>App icon.</b> Use <code>app-icon-180.png</code> or <code>app-icon-dark-180.png</code> for a phone’s home screen. Use the 192 and 512 px versions for a web app. Leave the corners square so the device can crop them.</li>
-    <li><b>Social image.</b> Use <a href="../assets/social.png">social.png</a> or <a href="../assets/social-dark.png">social-dark.png</a> for shared links. Both are 1200 by 630 pixels.</li>
+    <li><b>Social image.</b> Use <a href="../assets/social.png">social.png</a> or <a href="../assets/social-dark.png">social-dark.png</a> when the preview may be cropped to a square.</li>
     <li>In a browser tab, use <code>favicon.svg</code>, which follows light and dark.</li>
   </ul>
+
+  <h3>Social images with a description</h3>
+  <p>Use these when the full 1200 × 630 image will be visible. Select a preview to open its PNG.</p>
+  <div class="row social">
+    <a href="../assets/social-description.png"><img src="../assets/social-description.svg" alt="RigpAI on light. Tools for people and agents who work together."></a>
+    <a href="../assets/social-description-dark.png"><img src="../assets/social-description-dark.svg" alt="RigpAI on dark. Tools for people and agents who work together."></a>
+  </div>
 
   <h2>Beside a tool</h2>
   <p>A tool keeps its own name and logo. RigpAI appears next to it only as a quiet line of text, in the tool's own interface font: "Example, a RigpAI tool". Do not put the two logos side by side.</p>
