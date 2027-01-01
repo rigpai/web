@@ -1,18 +1,10 @@
-/**
- * Line coverage as a bar with three states.
- *
- * The percentage is computed over `covered + uncovered` only. `unmeasured` — lines in files
- * the build did not compile — is drawn beside them in the neutral family and excluded from
- * the arithmetic, because counting it as uncovered is the number that would call the whole
- * feature-gated path untested.
- */
+/** Coverage as a share of the items measured. */
 export interface CoverageBarProps {
   covered: number;
   uncovered: number;
-  /** Added lines in files this build did not compile. Not a coverage gap. */
+  /** Items outside the measurement. Shown in the bar and excluded from the percentage. */
   unmeasured?: number;
-  /** The cargo features the measurement was taken under. Required: a number whose build is
-   *  unstated cannot be read. */
+  /** Names describing the scope of the measurement. Use an empty list for an unspecified scope. */
   features: string[];
   label?: string;
 }
