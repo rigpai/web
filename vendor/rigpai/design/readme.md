@@ -4,7 +4,8 @@ The parent system. Its tools inherit from it. Built from [rigpai/design](https:/
 explains the layers.
 
 - Read `guidelines/brand.html` for the logo, colours and type. The logo files are in `assets/`, with an app icon
-  and an image for shared links.
+  and an image for shared links. Choose the [light icon](assets/app-icon.svg) or [dark icon](assets/app-icon-dark.svg)
+  in 180, 192 or 512 px. Use [social.png](assets/social.png) or [social-dark.png](assets/social-dark.png) for link previews.
 - Read `guidelines/system.html` for what every tool shares: the palette, the type scale, space, corners, shadows and
   motion. Each specimen on it is a `guidelines/*.card.html` file.
 - Load `tokens.css`, and use the roles in `tokens/semantic.css`. Do not use a palette colour from `tokens/colors.css` directly.
