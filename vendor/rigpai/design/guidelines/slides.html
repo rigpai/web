@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The RigpAI design system</title>
+  <link rel="stylesheet" href="../tokens.css">
+  <link rel="stylesheet" href="slides.css">
+</head>
+<body>
+  <!-- Copy, remove or reorder sections. The first heading names each slide. -->
+  <main>
+    <section class="cover">
+      <div>
+        <h1>The RigpAI<br>design system</h1>
+        <p>A guide to the logo, type and colour</p>
+      </div>
+      <img class="light" src="../assets/logo-mark.svg" alt="RigpAI">
+      <img class="dark" src="../assets/logo-mark-dark.svg" alt="RigpAI">
+    </section>
+
+    <section class="agenda">
+      <h2>Contents</h2>
+      <ol>
+        <li><strong>Visual identity</strong> Choose a logo for the space available.</li>
+        <li><strong>Readability</strong> Choose type and check contrast.</li>
+        <li><strong>Shared links</strong> Choose an image that fits the preview.</li>
+      </ol>
+    </section>
+
+    <section class="divider">
+      <h2>Visual identity</h2>
+      <p>How much space does the logo need?</p>
+    </section>
+
+    <section class="compare">
+      <h2>Choosing a logo</h2>
+      <div class="columns">
+        <div>
+          <img class="light" src="../assets/logo.svg" alt="RigpAI logo">
+          <img class="dark" src="../assets/logo-dark.svg" alt="RigpAI logo">
+          <h3>Aligned</h3>
+          <p>Use the full logo when readers need the name. Leave a quarter of its height clear on every side.</p>
+        </div>
+        <div>
+          <img class="light" src="../assets/logo-mark.svg" alt="RigpAI mark">
+          <img class="dark" src="../assets/logo-mark-dark.svg" alt="RigpAI mark">
+          <h3>Current</h3>
+          <p>Use the mark alone in tight spaces, such as a browser tab. It works at sizes down to 16 px.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="divider">
+      <h2>Readability</h2>
+      <p>Can people read the text in both themes?</p>
+    </section>
+
+    <section class="reference">
+      <h2>Type choices</h2>
+      <dl>
+        <dt>Source Serif 4</dt>
+        <dd>Use semibold for headings and regular for longer passages.</dd>
+        <dt style="font-family: var(--font-ui)">Atkinson Hyperlegible Next</dt>
+        <dd>Use it for labels and short text. Its letterforms help readers tell similar characters apart.</dd>
+        <dt style="font-family: var(--font-mono)">IBM Plex Mono</dt>
+        <dd>Use it for code, paths and file names such as <code>tokens.css</code>.</dd>
+      </dl>
+    </section>
+
+    <section class="figure">
+      <strong>4.5:1</strong>
+      <div>
+        <h2>Text contrast</h2>
+        <p>RigpAI checks each text colour against its background in both themes. Every tested pair must meet this minimum ratio.</p>
+      </div>
+      <small>RigpAI contrast tests</small>
+    </section>
+
+    <section class="divider">
+      <h2>Shared links</h2>
+      <p>Will the preview show the whole image?</p>
+    </section>
+
+    <section class="visual">
+      <h2>Link previews</h2>
+      <div class="columns">
+        <figure>
+          <img class="light" src="../assets/social-description.svg" alt="RigpAI. Tools for people and agents who work together.">
+          <img class="dark" src="../assets/social-description-dark.svg" alt="RigpAI. Tools for people and agents who work together.">
+          <figcaption>1200 × 630 px</figcaption>
+        </figure>
+        <div>
+          <h3>Full width</h3>
+          <p>Include the description when the full image is visible.</p>
+          <h3>Square crop</h3>
+          <p>Use the logo alone so the preview won’t cut off the description.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="closing">
+      <img class="light" src="../assets/logo.svg" alt="RigpAI">
+      <img class="dark" src="../assets/logo-dark.svg" alt="RigpAI">
+      <h2>What should we review?</h2>
+      <p>Bring a screen or a link preview. We’ll check its logo, type and contrast together.</p>
+      <small>github.com/rigpai/design</small>
+    </section>
+  </main>
+  <nav hidden aria-label="Presentation controls">
+    <button id="previous" type="button">Previous</button>
+    <output aria-live="polite"></output>
+    <button id="next" type="button">Next</button>
+    <button id="theme" type="button" aria-pressed="false">Dark theme</button>
+  </nav>
+  <script>
+    const root = document.documentElement;
+    const slides = [...document.querySelectorAll('main > section')];
+    const previous = document.querySelector('#previous');
+    const next = document.querySelector('#next');
+    const theme = document.querySelector('#theme');
+    const statusLine = document.querySelector('output');
+    let index = 0;
+    function show(n) {
+      index = Math.max(0, Math.min(n, slides.length - 1));
+      slides.forEach((slide, i) => slide.classList.toggle('current', i === index));
+      previous.disabled = index === 0;
+      next.disabled = index === slides.length - 1;
+      const title = slides[index].querySelector('h1, h2')?.innerText || '';
+      statusLine.textContent = (index + 1) + ' / ' + slides.length;
+      statusLine.setAttribute('aria-label', 'Slide ' + (index + 1) + ' of ' + slides.length + '. ' + title);
+    }
+    function setTheme(dark) {
+      root.dataset.theme = dark ? 'dark' : 'light';
+      theme.setAttribute('aria-pressed', String(dark));
+    }
+    const requested = new URLSearchParams(location.search).get('theme');
+    setTheme((requested || root.dataset.theme) === 'dark');
+    previous.onclick = () => show(index - 1);
+    next.onclick = () => show(index + 1);
+    theme.onclick = () => setTheme(root.dataset.theme !== 'dark');
+    document.addEventListener('keydown', event => {
+      if (event.metaKey || event.ctrlKey || event.altKey) return;
+      switch (event.key) {
+        case 'Home': show(0); break;
+        case 'End': show(slides.length - 1); break;
+        case 'ArrowRight': case 'PageDown': show(index + 1); break;
+        case 'ArrowLeft': case 'PageUp': show(index - 1); break;
+        case 't': case 'T': theme.click(); break;
+        default: return;
+      }
+      event.preventDefault();
+    });
+    show(0);
+    root.classList.add('presenting');
+    document.querySelector('nav').hidden = false;
+  </script>
+</body>
+</html>
