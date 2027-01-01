@@ -1,11 +1,5 @@
 import React from 'react';
-
-const VARIANTS = {
-  default:   { background: 'var(--surface-overlay)', color: 'var(--text-secondary)', border: '1px solid var(--border-ui)'       },
-  'tone-1':  { background: 'var(--tone-1-bg)', color: 'var(--tone-1-fg)', border: '1px solid var(--tone-1-border)' },
-  'tone-2':  { background: 'var(--tone-2-bg)', color: 'var(--tone-2-fg)', border: '1px solid var(--tone-2-border)' },
-  inverse:   { background: 'var(--surface-inverse)', color: 'var(--text-inverse)', border: '1px solid transparent'           },
-};
+import { badgeStyles } from './labelStyles.js';
 
 export function Badge({ variant = 'default', size = 'md', dot = false, children }) {
   const sizeStyle = size === 'sm'
@@ -18,7 +12,7 @@ export function Badge({ variant = 'default', size = 'md', dot = false, children 
       borderRadius: 'var(--radius-sm)', fontFamily: 'var(--font-ui)',
       fontWeight: 500, whiteSpace: 'nowrap', lineHeight: 1.4,
       ...sizeStyle,
-      ...(VARIANTS[variant] || VARIANTS.default),
+      ...(badgeStyles[variant] || badgeStyles.default),
     }}>
       {dot && (
         <span style={{
